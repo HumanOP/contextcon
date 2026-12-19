@@ -25,12 +25,12 @@ The platform is used only by the provider or MoR and its staff. Merchants do not
 
 The only product users are provider/MoR-side staff, such as risk reviewers, compliance or operations teams, relationship managers, and provider administrators. The merchant is the subject of monitoring, not a user of this platform. Do not create a merchant portal, merchant dashboard, or ongoing merchant data-entry flow.
 
-The provider-side SaaS experience can stay focused around four working areas:
+The provider-side SaaS experience has four table-first pages. Each page uses searchable, filterable rows with inline edits where appropriate and a row detail view for supporting information.
 
-1. **Connections and merchant records** — Show provider backend connections, imported merchant records, field mapping and CRM destination status. Treat the provider's onboarding and account systems as the source of merchant data. Payment/refund/dispute connections remain optional enrichment.
-2. **Guardrails** — Let provider administrators manage the default template and merchant-specific overrides. Make the active version and market configuration visible.
-3. **Monitoring status** — Show each merchant's confirmed company and founder associations, monitored sources, recent observed activity, last checked time, and any source or collection issues. Use last-observed timestamps and source cadence so periodic checks are not presented as real-time coverage.
-4. **Flags and cases** — Show prioritized risk, growth, and verification cases with evidence, rationale, review state, and suggested next step. Route cases to the provider's risk/CRM system when connected and show delivery or sync status.
+1. **Connections and merchants** — Show the CRM/backend connection status and new merchant records arriving from provider onboarding. Each row contains the provider merchant ID, approved domain, available business name/profile, record source, and identity-mapping status. The minimum identity-mapping inputs are the stable provider merchant ID and domain. Let provider staff edit imported values and select **Approve** to approve the record for monitoring setup. This approval is not KYC or a risk decision. Keep any discovered founder or related-company identities as candidates until separately confirmed.
+2. **Guardrails** — Show a row for each merchant with its active provider template and current merchant-specific boundaries. Let provider administrators edit guardrails for that merchant, including business model, products/categories, markets, and domains when supplied. Make inherited template values and overrides clear.
+3. **Monitoring** — Show the merchant, company, founder, and confirmed related-company spectrum with each entity's relationship, confirmation status, observed activity, relevant guardrail, and current status. Surface potential deviations and in-guardrail expansion. Update near real time when the source supports it. Show last-observed and last-checked timestamps when collection is periodic. Unconfirmed candidates stay outside active monitoring.
+4. **Flags and cases** — Show risk flags, growth prompts, and verification cases in a prioritized table. Include merchant, changed signal, priority, evidence/source, review status, suggested next step, and CRM sync status. The row detail view shows the evidence and why it matters. Cases route to the provider's risk/CRM system when connected.
 
 Keep provider data and cases tenant-isolated. The prototype may simulate backend imports and CRM delivery, but should make the provider-side integration contract clear.
 
@@ -38,7 +38,7 @@ Keep provider data and cases tenant-isolated. The prototype may simulate backend
 
 ### 1. Start from the approved provider record
 
-Import a monitored merchant from the provider's backend using its stable merchant/account ID and the domain approved for that merchant. The domain is the minimum merchant seed. Import the approved business description, products or services, and provider-defined context when present. The provider remains the source of truth for the approved record. No merchant-facing flow is needed to collect this information.
+Import new merchant records from the provider's backend using the stable merchant/account ID and approved domain. The domain is the minimum merchant seed. Import the approved business description, products or services, and provider-defined context when present. The provider remains the source of truth for the approved record. Provider staff can correct mapped values in the Connections and merchants table and approve the mapping to start monitoring setup. No merchant-facing flow is needed to collect this information.
 
 The provider may supply company or founder identifiers already held in its records. If those are unavailable, use the domain and available company information to find candidate entities. A public-profile match is a candidate association, not proof of identity or ownership.
 
@@ -104,7 +104,7 @@ The RBI PA direction is a market-specific regulatory reference. Whether an MoR's
 
 The MVP concept is ready to move toward fast execution when a walkthrough demonstrates that:
 
-1. A provider backend can import a merchant using a stable provider record and domain.
+1. A provider backend can import a new merchant using a stable provider record and domain, and provider staff can edit and approve its identity mapping in the table.
 2. Related companies and founder profiles appear as unconfirmed candidates until a provider reviewer confirms them.
 3. A provider template and merchant override determine which evidence is inside or outside the guardrail.
 4. A changed website or public company signal can create a risk case with traceable evidence and a useful reviewer next step.
