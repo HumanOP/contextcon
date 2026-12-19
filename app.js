@@ -36,34 +36,34 @@ function baseData() {
   return {
     merchants: [
       {
-        id: 'merchant-1042', providerId: 'pa_demo_1042', name: 'Saffron Leaf Foods', legalName: 'Saffron Leaf Foods Private Limited', domain: 'saffronleaf.in', relationship: 'PA · Submerchant', source: 'Provider onboarding', crmSystem: 'Razorpay CRM · demo', crmStatus: 'Connected · sample', mappingStatus: 'Needs approval', status: 'pending', initials: 'SL', hue: 'green', business: 'Packaged foods and pantry items', businessModel: 'D2C retail', categories: ['Packaged foods', 'Grocery'], markets: ['India'], domains: ['saffronleaf.in'], template: 'India PA · v1.3', updatedAt: agoIso(18),
+        id: 'merchant-1042', providerId: 'merchant_1042', name: 'Saffron Leaf Foods', legalName: 'Saffron Leaf Foods Private Limited', domain: 'saffronleaf.in', relationship: 'Merchant', source: 'Provider onboarding', crmSystem: 'Salesforce', crmStatus: 'Record mapped', crmRecordId: 'record_1042', mappingStatus: 'Needs approval', status: 'pending', initials: 'SL', hue: 'green', business: 'Packaged foods and pantry items', businessModel: 'D2C retail', categories: ['Packaged foods', 'Grocery'], markets: ['India'], domains: ['saffronleaf.in'], template: 'India · v1.3', updatedAt: agoIso(18),
       },
       {
-        id: 'merchant-2087', providerId: 'mor_demo_2087', name: 'TerraLearn', legalName: 'TerraLearn Technologies Pvt Ltd', domain: 'terralearn.co', relationship: 'MoR · Supplier', source: 'CRM import', crmSystem: 'Dodo CRM · demo', crmStatus: 'Connected · sample', mappingStatus: 'Approved', status: 'approved', initials: 'TL', hue: 'blue', business: 'Digital education and learning subscriptions', businessModel: 'Digital services', categories: ['Online courses', 'Learning subscriptions'], markets: ['India', 'United States'], domains: ['terralearn.co'], template: 'India MoR · v1.3', updatedAt: agoIso(46),
+        id: 'merchant-2087', providerId: 'merchant_2087', name: 'TerraLearn', legalName: 'TerraLearn Technologies Pvt Ltd', domain: 'terralearn.co', relationship: 'Merchant', source: 'CRM import', crmSystem: 'HubSpot', crmStatus: 'Record mapped', crmRecordId: 'record_2087', mappingStatus: 'Approved', status: 'approved', initials: 'TL', hue: 'blue', business: 'Digital education and learning subscriptions', businessModel: 'Digital services', categories: ['Online courses', 'Learning subscriptions'], markets: ['India', 'United States'], domains: ['terralearn.co'], template: 'India · v1.3', updatedAt: agoIso(46),
       },
       {
-        id: 'merchant-1118', providerId: 'pa_demo_1118', name: 'Cirrus Goods', legalName: 'Cirrus Goods Retail Pvt Ltd', domain: 'cirrusgoods.in', relationship: 'PA · Submerchant', source: 'Provider onboarding', crmSystem: 'Razorpay CRM · demo', crmStatus: 'Connected · sample', mappingStatus: 'Approved', status: 'approved', initials: 'CG', hue: 'amber', business: 'Home goods and decor', businessModel: 'D2C retail', categories: ['Home goods', 'Decor'], markets: ['India'], domains: ['cirrusgoods.in'], template: 'India PA · v1.3', updatedAt: agoIso(92),
+        id: 'merchant-1118', providerId: 'merchant_1118', name: 'Cirrus Goods', legalName: 'Cirrus Goods Retail Pvt Ltd', domain: 'cirrusgoods.in', relationship: 'Merchant', source: 'Provider onboarding', crmSystem: 'Zoho CRM', crmStatus: 'Record mapped', crmRecordId: 'record_1118', mappingStatus: 'Approved', status: 'approved', initials: 'CG', hue: 'amber', business: 'Home goods and decor', businessModel: 'D2C retail', categories: ['Home goods', 'Decor'], markets: ['India'], domains: ['cirrusgoods.in'], template: 'India · v1.3', updatedAt: agoIso(92),
       },
       {
-        id: 'merchant-2091', providerId: 'mor_demo_2091', name: 'Fieldnote Digital', legalName: 'Fieldnote Digital Services LLP', domain: '', relationship: 'MoR · Supplier', source: 'CRM import', crmSystem: 'Dodo CRM · demo', crmStatus: 'Needs mapping', mappingStatus: 'Missing domain', status: 'pending', initials: 'FD', hue: 'violet', business: 'B2B productivity software', businessModel: 'SaaS', categories: ['Productivity software'], markets: ['India', 'United States'], domains: [], template: 'India MoR · v1.3', updatedAt: agoIso(124),
+        id: 'merchant-2091', providerId: 'merchant_2091', name: 'Fieldnote Digital', legalName: 'Fieldnote Digital Services LLP', domain: '', relationship: 'Merchant', source: 'CRM import', crmSystem: 'HubSpot', crmStatus: 'Needs mapping', mappingStatus: 'Missing domain', status: 'pending', initials: 'FD', hue: 'violet', business: 'B2B productivity software', businessModel: 'SaaS', categories: ['Productivity software'], markets: ['India', 'United States'], domains: [], template: 'India · v1.3', updatedAt: agoIso(124),
       },
       {
-        id: 'merchant-1124', providerId: 'pa_demo_1124', name: 'Mosaic Pantry', legalName: 'Mosaic Pantry Foods Pvt Ltd', domain: 'mosaicpantry.in', relationship: 'PA · Submerchant', source: 'Provider onboarding', crmSystem: 'Razorpay CRM · demo', crmStatus: 'Connected · sample', mappingStatus: 'Approved', status: 'approved', initials: 'MP', hue: 'rose', business: 'Staple foods and pantry goods', businessModel: 'D2C retail', categories: ['Staple foods', 'Grocery'], markets: ['India'], domains: ['mosaicpantry.in'], template: 'India PA · v1.3', updatedAt: agoIso(190),
+        id: 'merchant-1124', providerId: 'merchant_1124', name: 'Mosaic Pantry', legalName: 'Mosaic Pantry Foods Pvt Ltd', domain: 'mosaicpantry.in', relationship: 'Merchant', source: 'Provider onboarding', crmSystem: 'Salesforce', crmStatus: 'Record mapped', crmRecordId: 'record_1124', mappingStatus: 'Approved', status: 'approved', initials: 'MP', hue: 'rose', business: 'Staple foods and pantry goods', businessModel: 'D2C retail', categories: ['Staple foods', 'Grocery'], markets: ['India'], domains: ['mosaicpantry.in'], template: 'India · v1.3', updatedAt: agoIso(190),
       },
     ],
     entities: [
       { id: 'entity-tl-domain', merchantId: 'merchant-2087', name: 'terralearn.co', type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Provider record · sample', signal: 'No material change detected', signalType: 'stable', fit: 'within', observedAt: agoIso(11), lastCheckedAt: agoIso(11), cadence: 'Daily website check', confidence: 100, sourceHealth: 'Healthy · sample', detail: 'The approved merchant domain was checked. No material product or policy change was detected in this sample snapshot.', evidenceUrl: 'https://evidence.example/terralearn/domain-check', nextStep: 'Continue monitoring the approved domain.' },
-      { id: 'entity-tl-founder', merchantId: 'merchant-2087', name: 'Anika Rao', type: 'Founder profile', relationship: 'Founder · provider-confirmed', status: 'confirmed', source: 'Crustdata Watcher · demo', signal: 'Hiring six curriculum designers in India', signalType: 'growth', fit: 'growth', observedAt: agoIso(34), lastCheckedAt: agoIso(34), cadence: 'Event update · sample', confidence: 92, sourceHealth: 'Healthy · sample', detail: 'A public company update and several education-content roles suggest the team is expanding within the approved digital education category.', evidenceUrl: 'https://evidence.example/terralearn/hiring-signal', nextStep: 'Relationship manager may review expansion potential.' },
-      { id: 'entity-tl-related', merchantId: 'merchant-2087', name: 'StudySpring Learning Labs', type: 'Related company', relationship: 'Founder-associated company · provider-confirmed', status: 'confirmed', source: 'Crustdata Company Data · demo', signal: 'New learning subscription announced', signalType: 'growth', fit: 'within', observedAt: agoIso(82), lastCheckedAt: agoIso(82), cadence: 'Periodic refresh · sample', confidence: 88, sourceHealth: 'Healthy · sample', detail: 'A confirmed founder-associated company announced a new learning subscription. The activity appears related to the merchant’s approved education business.', evidenceUrl: 'https://evidence.example/studyspring/product-update', nextStep: 'Review as a potential growth signal.' },
-      { id: 'entity-tl-candidate', merchantId: 'merchant-2087', name: 'BrightCourse Labs', type: 'Related company', relationship: 'Possible founder association', status: 'candidate', source: 'Crustdata Company Data · demo', signal: 'Public profile match needs confirmation', signalType: 'candidate', fit: 'candidate', observedAt: agoIso(26), lastCheckedAt: agoIso(26), cadence: 'Candidate only · not monitored', confidence: 71, sourceHealth: 'Candidate', detail: 'A public profile suggests a possible association with the confirmed founder. The relationship remains unconfirmed and the company is not being monitored.', evidenceUrl: 'https://evidence.example/brightcourse/candidate-match', nextStep: 'Confirm or reject the association before monitoring.' },
-      { id: 'entity-cg-domain', merchantId: 'merchant-1118', name: 'cirrusgoods.in', type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Website monitor · demo', signal: 'Air purifier products added to the storefront', observedCategory: 'Air purifiers', signalType: 'risk', fit: 'outside', observedAt: agoIso(17), lastCheckedAt: agoIso(17), cadence: 'Daily website check · sample', confidence: 96, sourceHealth: 'Healthy · sample', detail: 'A new air-purifier category is visible on the approved domain.', guardrailAssessment: 'This category is outside the merchant’s currently approved categories: Home goods, Decor.', evidenceUrl: 'https://evidence.example/cirrusgoods/catalog-change', nextStep: 'Risk reviewer should compare the product evidence with the approved business profile.' },
-      { id: 'entity-cg-founder-candidate', merchantId: 'merchant-1118', name: 'Rohan Mehta', type: 'Founder profile', relationship: 'Possible founder match', status: 'candidate', source: 'Crustdata People Data · demo', signal: 'Candidate identity awaiting provider confirmation', signalType: 'candidate', fit: 'candidate', observedAt: agoIso(69), lastCheckedAt: agoIso(69), cadence: 'Candidate only · not monitored', confidence: 64, sourceHealth: 'Candidate', detail: 'The profile may match a founder associated with this merchant. Public information is insufficient to confirm the relationship.', evidenceUrl: 'https://evidence.example/cirrusgoods/founder-candidate', nextStep: 'Ask the provider’s onboarding or risk team to confirm the association.' },
-      { id: 'entity-mp-domain', merchantId: 'merchant-1124', name: 'mosaicpantry.in', type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Website monitor · demo', signal: 'No material change detected', signalType: 'stable', fit: 'within', observedAt: agoIso(52), lastCheckedAt: agoIso(52), cadence: 'Daily website check', confidence: 100, sourceHealth: 'Healthy · sample', detail: 'The latest sample snapshot matches the approved pantry and staple-food profile.', evidenceUrl: 'https://evidence.example/mosaicpantry/domain-check', nextStep: 'Continue monitoring the approved domain.' },
+      { id: 'entity-tl-founder', merchantId: 'merchant-2087', name: 'Anika Rao', type: 'Founder profile', relationship: 'Founder · provider-confirmed', status: 'confirmed', source: 'Crustdata Watcher', signal: 'Hiring six curriculum designers in India', signalType: 'growth', fit: 'growth', observedAt: agoIso(34), lastCheckedAt: agoIso(34), cadence: 'Event update · sample', confidence: 92, sourceHealth: 'Healthy · sample', detail: 'A public company update and several education-content roles suggest the team is expanding within the approved digital education category.', evidenceUrl: 'https://evidence.example/terralearn/hiring-signal', nextStep: 'Relationship manager may review expansion potential.' },
+      { id: 'entity-tl-related', merchantId: 'merchant-2087', name: 'StudySpring Learning Labs', type: 'Related company', relationship: 'Founder-associated company · provider-confirmed', status: 'confirmed', source: 'Crustdata Company Data', signal: 'New learning subscription announced', signalType: 'growth', fit: 'within', observedAt: agoIso(82), lastCheckedAt: agoIso(82), cadence: 'Periodic refresh · sample', confidence: 88, sourceHealth: 'Healthy · sample', detail: 'A confirmed founder-associated company announced a new learning subscription. The activity appears related to the merchant’s approved education business.', evidenceUrl: 'https://evidence.example/studyspring/product-update', nextStep: 'Review as a potential growth signal.' },
+      { id: 'entity-tl-candidate', merchantId: 'merchant-2087', name: 'BrightCourse Labs', type: 'Related company', relationship: 'Possible founder association', status: 'candidate', source: 'Crustdata Company Data', signal: 'Public profile match needs confirmation', signalType: 'candidate', fit: 'candidate', observedAt: agoIso(26), lastCheckedAt: agoIso(26), cadence: 'Candidate only · not monitored', confidence: 71, sourceHealth: 'Candidate', detail: 'A public profile suggests a possible association with the confirmed founder. The relationship remains unconfirmed and the company is not being monitored.', evidenceUrl: 'https://evidence.example/brightcourse/candidate-match', nextStep: 'Confirm or reject the association before monitoring.' },
+      { id: 'entity-cg-domain', merchantId: 'merchant-1118', name: 'cirrusgoods.in', type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Website monitor', signal: 'Air purifier products added to the storefront', observedCategory: 'Air purifiers', signalType: 'risk', fit: 'outside', observedAt: agoIso(17), lastCheckedAt: agoIso(17), cadence: 'Daily website check · sample', confidence: 96, sourceHealth: 'Healthy · sample', detail: 'A new air-purifier category is visible on the approved domain.', guardrailAssessment: 'This category is outside the merchant’s currently approved categories: Home goods, Decor.', evidenceUrl: 'https://evidence.example/cirrusgoods/catalog-change', nextStep: 'Risk reviewer should compare the product evidence with the approved business profile.' },
+      { id: 'entity-cg-founder-candidate', merchantId: 'merchant-1118', name: 'Rohan Mehta', type: 'Founder profile', relationship: 'Possible founder match', status: 'candidate', source: 'Crustdata People Data', signal: 'Candidate identity awaiting provider confirmation', signalType: 'candidate', fit: 'candidate', observedAt: agoIso(69), lastCheckedAt: agoIso(69), cadence: 'Candidate only · not monitored', confidence: 64, sourceHealth: 'Candidate', detail: 'The profile may match a founder associated with this merchant. Public information is insufficient to confirm the relationship.', evidenceUrl: 'https://evidence.example/cirrusgoods/founder-candidate', nextStep: 'Ask the provider’s onboarding or risk team to confirm the association.' },
+      { id: 'entity-mp-domain', merchantId: 'merchant-1124', name: 'mosaicpantry.in', type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Website monitor', signal: 'No material change detected', signalType: 'stable', fit: 'within', observedAt: agoIso(52), lastCheckedAt: agoIso(52), cadence: 'Daily website check', confidence: 100, sourceHealth: 'Healthy · sample', detail: 'The latest sample snapshot matches the approved pantry and staple-food profile.', evidenceUrl: 'https://evidence.example/mosaicpantry/domain-check', nextStep: 'Continue monitoring the approved domain.' },
     ],
     cases: [
-      { id: 'CASE-24018', merchantId: 'merchant-1118', entityId: 'entity-cg-domain', type: 'Risk deviation', priority: 'High', title: 'New product category on approved domain', summary: 'Air purifier products appear outside the approved home-goods profile.', source: 'Website monitor · demo', guardrail: 'Approved categories · Home goods, Decor', status: 'New', owner: 'Unassigned', ownerInitials: '—', crmStatus: 'Not synced', createdAt: agoIso(17), confidence: 96, recommendation: 'Compare the observed product pages with the approved merchant profile and decide whether further review is needed.', evidence: 'The sample website snapshot shows air purifier products in a newly added category. The approved profile lists home goods and decor. Public web evidence indicates a possible change and does not establish ownership or intent.' },
-      { id: 'CASE-24021', merchantId: 'merchant-2087', entityId: 'entity-tl-founder', type: 'Growth signal', priority: 'Medium', title: 'Hiring indicates education team expansion', summary: 'Six curriculum-design roles suggest expansion within the approved education category.', source: 'Crustdata Watcher · demo', guardrail: 'Within approved category · Digital education', status: 'New', owner: 'Priya Shah', ownerInitials: 'PS', crmStatus: 'Synced · demo', createdAt: agoIso(34), confidence: 92, recommendation: 'Relationship manager may review the expansion signal and assess whether a follow-up is useful.', evidence: 'A public company update and job listings show six curriculum-design roles in India. The observed activity appears consistent with the approved digital-education profile.' },
-      { id: 'CASE-24024', merchantId: 'merchant-2087', entityId: 'entity-tl-candidate', type: 'Verification', priority: 'Low', title: 'Confirm possible related-company association', summary: 'BrightCourse Labs is a public-profile candidate and is not monitored.', source: 'Crustdata Company Data · demo', guardrail: 'Association confirmation required', status: 'Needs review', owner: 'Unassigned', ownerInitials: '—', crmStatus: 'Not synced', createdAt: agoIso(26), confidence: 71, recommendation: 'Confirm or reject the association using provider-held records before enabling monitoring.', evidence: 'A public profile contains a possible association to the confirmed founder. Public information can prompt a provider check but cannot verify the relationship.' },
+      { id: 'CASE-24018', merchantId: 'merchant-1118', entityId: 'entity-cg-domain', type: 'Risk deviation', priority: 'High', title: 'New product category on approved domain', summary: 'Air purifier products appear outside the approved home-goods profile.', source: 'Website monitor', guardrail: 'Approved categories · Home goods, Decor', status: 'New', owner: 'Unassigned', ownerInitials: '—', crmStatus: 'Not synced', createdAt: agoIso(17), confidence: 96, recommendation: 'Compare the observed product pages with the approved merchant profile and decide whether further review is needed.', evidence: 'The sample website snapshot shows air purifier products in a newly added category. The approved profile lists home goods and decor. Public web evidence indicates a possible change and does not establish ownership or intent.' },
+      { id: 'CASE-24021', merchantId: 'merchant-2087', entityId: 'entity-tl-founder', type: 'Growth signal', priority: 'Medium', title: 'Hiring indicates education team expansion', summary: 'Six curriculum-design roles suggest expansion within the approved education category.', source: 'Crustdata Watcher', guardrail: 'Within approved category · Digital education', status: 'New', owner: 'Priya Shah', ownerInitials: 'PS', crmStatus: 'Prepared', createdAt: agoIso(34), confidence: 92, recommendation: 'Relationship manager may review the expansion signal and assess whether a follow-up is useful.', evidence: 'A public company update and job listings show six curriculum-design roles in India. The observed activity appears consistent with the approved digital-education profile.' },
+      { id: 'CASE-24024', merchantId: 'merchant-2087', entityId: 'entity-tl-candidate', type: 'Verification', priority: 'Low', title: 'Confirm possible related-company association', summary: 'BrightCourse Labs is a public-profile candidate and is not monitored.', source: 'Crustdata Company Data', guardrail: 'Association confirmation required', status: 'Needs review', owner: 'Unassigned', ownerInitials: '—', crmStatus: 'Not synced', createdAt: agoIso(26), confidence: 71, recommendation: 'Confirm or reject the association using provider-held records before enabling monitoring.', evidence: 'A public profile contains a possible association to the confirmed founder. Public information can prompt a provider check but cannot verify the relationship.' },
     ],
     integrations: {
       merchantBackend: 'Connected · sample',
@@ -86,7 +86,37 @@ function baseData() {
 function loadState() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-    if (saved && Array.isArray(saved.merchants) && Array.isArray(saved.entities) && Array.isArray(saved.cases)) return saved;
+    if (saved && Array.isArray(saved.merchants) && Array.isArray(saved.entities) && Array.isArray(saved.cases)) {
+      const cleanDemoLabel = (value = '') => String(value).replace(/\s*·\s*demo\b/gi, '').replace(/\bdemo\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+      saved.merchants.forEach((merchant) => {
+        merchant.relationship = 'Merchant';
+        merchant.providerId = String(merchant.providerId || '').replace(/^(?:pa|mor)_demo_(.+)$/i, 'merchant_$1').replace(/demo/gi, '').replace(/__+/g, '_').replace(/^_+|_+$/g, '').trim();
+        merchant.template = cleanDemoLabel(String(merchant.template || '').replace(/\s+(?:PA|MoR)\b/gi, ''));
+        const oldSystem = String(merchant.crmSystem || '');
+        merchant.crmSystem = /razorpay/i.test(oldSystem) ? 'Salesforce' : /dodo/i.test(oldSystem) ? 'HubSpot' : /zoho/i.test(oldSystem) ? 'Zoho CRM' : cleanDemoLabel(oldSystem.replace(/\s*CRM\b/gi, '')) || 'Salesforce';
+        if (/connected/i.test(merchant.crmStatus || '') && /sample|demo/i.test(merchant.crmStatus || '')) merchant.crmStatus = 'Record mapped';
+        else merchant.crmStatus = cleanDemoLabel(merchant.crmStatus || '');
+      });
+      saved.entities.forEach((entity) => {
+        entity.source = cleanDemoLabel(entity.source || '');
+        entity.sourceHealth = cleanDemoLabel(entity.sourceHealth || '');
+      });
+      saved.cases.forEach((caseItem) => {
+        caseItem.source = cleanDemoLabel(caseItem.source || '');
+        if (/synced/i.test(caseItem.crmStatus || '') && /demo|sample/i.test(caseItem.crmStatus || '')) caseItem.crmStatus = 'Prepared';
+        else caseItem.crmStatus = cleanDemoLabel(caseItem.crmStatus || '');
+        if (caseItem.externalCaseId) caseItem.externalCaseId = cleanDemoLabel(caseItem.externalCaseId);
+      });
+      if (saved.integrations) {
+        for (const key of ['merchantBackend', 'crm', 'crustdata', 'website', 'payments']) {
+          if (saved.integrations[key] && /connected/i.test(saved.integrations[key]) && /sample|demo/i.test(saved.integrations[key])) saved.integrations[key] = 'Sample';
+          else saved.integrations[key] = cleanDemoLabel(saved.integrations[key] || '');
+        }
+      }
+      if (saved.providerTemplate) saved.providerTemplate.version = cleanDemoLabel(saved.providerTemplate.version || '');
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* retain migrated state in memory */ }
+      return saved;
+    }
   } catch { /* use sample state */ }
   return baseData();
 }
@@ -96,6 +126,7 @@ if (!data.providerTemplate) data.providerTemplate = baseData().providerTemplate;
 let activePage = 'connections';
 let filters = { connections: 'all', guardrails: 'all', monitoring: 'all', monitoringSource: 'all', cases: 'open', casePriority: 'all' };
 let searchQuery = '';
+let expandedMonitoringMerchantId = null;
 let activeDrawer = null;
 let toastTimer;
 
@@ -243,7 +274,7 @@ function reevaluateMerchantSignals(merchant) {
       caseItem.currentAssessment = entity.guardrailAssessment || 'The signal was rechecked against the current guardrails.';
       caseItem.reassessmentNeeded = true;
       caseItem.status = 'Needs re-review';
-      if (caseItem.crmStatus?.includes('Synced')) caseItem.crmStatus = 'Update required · demo';
+      if (caseItem.crmStatus?.includes('Synced')) caseItem.crmStatus = 'Update required';
       caseItem.updatedAt = now;
       updatedCases.push(caseItem.id);
     }
@@ -259,7 +290,15 @@ function isValidDomain(value = '') {
   return domain.length <= 253 && /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(domain);
 }
 function merchantMark(merchant) {
-  return `<span class="merchant-logo ${escapeHtml(merchant.hue || 'green')}">${escapeHtml(merchant.initials || merchant.name?.slice(0, 2) || 'M')}</span>`;
+  const illustrations = {
+    'merchant-1042': 'saffron',
+    'merchant-2087': 'learn',
+    'merchant-1118': 'goods',
+    'merchant-2091': 'fieldnote',
+    'merchant-1124': 'pantry',
+  };
+  const kind = illustrations[merchant.id] || (merchant.name?.toLowerCase().includes('pantry') ? 'pantry' : 'goods');
+  return `<span class="merchant-logo merchant-avatar avatar-${kind}" role="img" aria-label="${escapeHtml(merchant.name)} illustration"></span>`;
 }
 
 function statusClass(status = '') {
@@ -273,13 +312,13 @@ function statusClass(status = '') {
 }
 
 function pill(text, className = '') {
-  return `<span class="status-pill ${className || statusClass(text)}"><span class="status-dot"></span>${escapeHtml(text)}</span>`;
+  return `<span class="status-pill ${className || statusClass(text)}">${escapeHtml(text)}</span>`;
 }
 
 function fitPill(fit) {
   const copy = { within: 'Within guardrails', outside: 'Potential deviation', growth: 'Growth signal', candidate: 'Not monitored', stable: 'Within guardrails', pending: 'Waiting for first signal' };
   const cls = { within: 'fit-within', outside: 'fit-outside', growth: 'status-info', candidate: 'fit-candidate', stable: 'fit-within', pending: 'status-neutral' };
-  return `<span class="fit-pill ${cls[fit] || 'status-neutral'}"><span class="status-dot"></span>${copy[fit] || 'Needs review'}</span>`;
+  return `<span class="fit-pill ${cls[fit] || 'status-neutral'}">${copy[fit] || 'Needs review'}</span>`;
 }
 
 function priorityPill(priority) {
@@ -318,7 +357,7 @@ function renderShell(content) {
           ${navItem('cases', 'Flags & cases', 'cases', openCaseCount() || '')}
         </nav>
         <div class="sidebar-spacer"></div>
-        <div class="sidebar-bottom"><span class="avatar-small profile-avatar">PS</span><span class="sidebar-profile"><strong>Priya Shah</strong><small>Risk operations</small></span></div>
+        <div class="sidebar-bottom"><span class="avatar-small profile-avatar avatar-priya" role="img" aria-label="Illustrated portrait of Priya Shah"></span><span class="sidebar-profile"><strong>Priya Shah</strong><small>Risk operations</small></span></div>
       </aside>
       <div class="main-area">
         <main id="page-view" class="page-content">${content}</main>
@@ -345,16 +384,23 @@ function segmented(options, selected, key) {
 
 function connectionStrip() {
   const statuses = [
-    ['Provider', data.integrations.merchantBackend],
-    ['CRM', data.integrations.crm],
-    ['Public signals', data.integrations.crustdata],
-    ['Website monitor', data.integrations.website],
-    ['Payments', data.integrations.payments],
+    'Provider records',
+    'CRM',
+    'Public data',
+    'Website',
+    'Payments',
   ];
-  return `<div class="connection-strip" aria-label="Data connections">${statuses.map(([name, status]) => {
-    const label = status.includes('Not connected') ? 'Off' : status.includes('Connected') || status.includes('Sample') ? 'Demo' : status;
-    return `<span class="connection-chip"><span class="connection-dot ${status.includes('Not connected') ? 'off' : ''}"></span><span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(label)}</small></span></span>`;
-  }).join('')}</div>`;
+  return `<div class="connection-strip" aria-label="Data sources">${statuses.map((name) => `<span class="connection-chip"><strong>${escapeHtml(name)}</strong></span>`).join('')}</div>`;
+}
+
+function isSafeCrmUrl(value, optional = false) {
+  if (!value) return optional;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password && !url.search && !url.hash;
+  } catch {
+    return false;
+  }
 }
 
 function renderConnections() {
@@ -365,44 +411,39 @@ function renderConnections() {
     const query = searchQuery.trim().toLowerCase();
     return !query || [merchant.name, merchant.domain, merchant.providerId, merchant.relationship, merchant.crmSystem, merchant.source].some((value) => value.toLowerCase().includes(query));
   });
-  const action = `<button class="button button-secondary" data-action="add-merchant">${icon('plus')}Add merchant</button><button class="button button-primary" data-action="sync-records">${icon('refresh')}Sync records</button>`;
+  const action = `<button class="button button-primary" data-action="add-merchant">${icon('plus')}Add merchant</button><button class="button button-secondary" data-action="sync-records">${icon('refresh')}Sync records</button>`;
   const tabs = [
     { value: 'all', label: `All merchants ${data.merchants.length}` },
     { value: 'approval', label: `Needs approval ${pendingMerchantCount()}` },
     { value: 'monitoring', label: `Monitoring ${activeMerchantCount()}` },
-    { value: 'crm', label: 'CRM mapping' },
+    { value: 'crm', label: 'System mapping' },
   ];
   const table = items.length ? items.map((merchant) => `
     <tr>
       <td>${merchantCell(merchant)}</td>
       <td><span class="mono">${escapeHtml(merchant.providerId)}</span><span class="secondary-cell">${escapeHtml(merchant.source)}</span></td>
-      <td><span class="role-pill">${escapeHtml(merchant.relationship)}</span></td>
       <td><span class="primary-cell">${escapeHtml(merchant.crmSystem)}</span><span class="secondary-cell">${escapeHtml(merchant.crmStatus)}</span></td>
       <td>${pill(merchant.mappingStatus)}</td>
       <td><div class="row-action"><button class="text-action" data-action="edit-merchant" data-id="${merchant.id}">Edit</button>${merchant.status === 'pending' ? `<button class="text-action" ${!merchant.providerId || !merchant.domain ? 'disabled aria-disabled="true" title="Add the provider merchant ID and domain first"' : ''} data-action="approve-merchant" data-id="${merchant.id}">Approve</button>` : `<button class="text-action" data-action="view-merchant" data-id="${merchant.id}">View</button>`}</div></td>
-    </tr>`).join('') : `<tr><td colspan="6"><div class="empty-state"><strong>No matching merchant records</strong>Try a different search or filter.</div></td></tr>`;
+    </tr>`).join('') : `<tr><td colspan="5"><div class="empty-state"><strong>No matching merchant records</strong>Try a different search or filter.</div></td></tr>`;
 
   return `${pageHeading({ title: 'Connections & merchants', action })}
     ${connectionStrip()}
     <section class="table-section" aria-label="Merchant records">
       <div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.connections, 'connections')}</div><div class="toolbar-right">${pageSearch()}<select class="select-control" data-sort="connections" aria-label="Sort merchant records"><option value="recent">Recently updated</option><option value="name">Merchant name</option></select></div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant / domain</th><th>Provider record</th><th>Relationship</th><th>CRM connection</th><th>Identity mapping</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${table}</tbody></table></div></div>
+      <div class="table-frame"><div class="table-scroll"><table class="connections-table"><thead><tr><th>Merchant / domain</th><th>Provider record</th><th>CRM system</th><th>Identity mapping</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${table}</tbody></table></div></div>
     </section>`;
 }
 
 function renderGuardrails() {
   const items = data.merchants.filter((merchant) => {
     if (filters.guardrails === 'overrides' && !merchant.hasOverride) return false;
-    if (filters.guardrails === 'pa' && !merchant.relationship.startsWith('PA')) return false;
-    if (filters.guardrails === 'mor' && !merchant.relationship.startsWith('MoR')) return false;
     const query = searchQuery.trim().toLowerCase();
     return !query || [merchant.name, merchant.domain, merchant.providerId, merchant.business, merchant.relationship].some((value) => (value || '').toLowerCase().includes(query));
   });
   const tabs = [
     { value: 'all', label: `All merchants ${data.merchants.length}` },
     { value: 'overrides', label: 'With overrides' },
-    { value: 'pa', label: 'PA' },
-    { value: 'mor', label: 'MoR' },
   ];
   const action = `<button class="button button-secondary" data-action="template-info">${icon('layers')}Edit template</button>`;
   const rows = items.length ? items.map((merchant) => {
@@ -410,17 +451,17 @@ function renderGuardrails() {
     const markets = merchant.markets || [];
     return `<tr>
       <td>${merchantCell(merchant)}</td>
-      <td><span class="role-pill">${escapeHtml(merchant.relationship)}</span><span class="secondary-cell">${escapeHtml(merchant.template)}</span></td>
+      <td><span class="primary-cell">${escapeHtml(merchant.template)}</span></td>
       <td><span class="primary-cell">${escapeHtml(merchant.businessModel)}</span><span class="secondary-cell">${escapeHtml(merchant.business)}</span></td>
       <td>${categories.slice(0, 2).map((category) => `<span class="source-pill">${escapeHtml(category)}</span>`).join(' ')}${categories.length > 2 ? `<span class="secondary-cell">+${categories.length - 2} more</span>` : ''}</td>
       <td>${markets.map((market) => `<span class="source-pill">${escapeHtml(market)}</span>`).join(' ')}</td>
       <td>${merchant.hasOverride ? pill('Merchant override', 'status-info') : pill('Inherited template', 'status-neutral')}<span class="secondary-cell">${escapeHtml(merchant.domains?.join(', ') || 'Add approved domain')}</span></td>
-      <td><button class="text-action" data-action="edit-guardrail" data-id="${merchant.id}">Edit guardrails</button></td>
+      <td><button class="text-action guardrail-edit" aria-label="Edit guardrails for ${escapeHtml(merchant.name)}" title="Edit guardrails" data-action="edit-guardrail" data-id="${merchant.id}">Edit</button></td>
     </tr>`;
   }).join('') : `<tr><td colspan="7"><div class="empty-state"><strong>No merchants match</strong>Try another filter.</div></td></tr>`;
   return `${pageHeading({ title: 'Guardrails', action })}
     <section class="table-section" aria-label="Merchant guardrails"><div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.guardrails, 'guardrails')}</div><div class="toolbar-right">${pageSearch()}</div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant</th><th>Relationship / template</th><th>Approved business</th><th>Products & categories</th><th>Markets</th><th>Applied rules</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      <div class="table-frame"><div class="table-scroll"><table class="guardrails-table"><thead><tr><th>Merchant</th><th>Template</th><th>Approved business</th><th>Products & categories</th><th>Markets</th><th>Applied rules</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${rows}</tbody></table></div></div>
     </section>`;
 }
 
@@ -444,27 +485,55 @@ function renderMonitoring() {
     return !query || [entity.name, entity.type, entity.relationship, entity.signal, merchant.name, merchant.domain].some((value) => (value || '').toLowerCase().includes(query));
   });
   const tabs = [
-    { value: 'all', label: `All entities ${data.entities.filter((entity) => merchantById(entity.merchantId)?.status === 'approved' || entity.status === 'candidate').length}` },
+    { value: 'all', label: `All merchants ${new Set(data.entities.filter((entity) => merchantById(entity.merchantId)?.status === 'approved' || entity.status === 'candidate').map((entity) => entity.merchantId)).size}` },
     { value: 'confirmed', label: 'Monitoring' },
     { value: 'candidates', label: `Needs confirmation ${candidateCount()}` },
     { value: 'deviations', label: 'Potential deviations' },
   ];
-  const rows = items.length ? items.map((entity) => {
-    const merchant = merchantById(entity.merchantId);
-    return `<tr class="row-clickable" data-action="open-entity" data-id="${entity.id}">
-      <td>${merchantCell(merchant)}</td>
-      <td><div class="entity-name">${entityBadge(entity)}<span><span class="merchant-name">${escapeHtml(entity.name)}</span><span class="merchant-domain">${escapeHtml(entity.type)}</span></span></div></td>
+  const grouped = new Map();
+  for (const entity of items) {
+    if (!grouped.has(entity.merchantId)) grouped.set(entity.merchantId, []);
+    grouped.get(entity.merchantId).push(entity);
+  }
+  const precedence = { outside: 0, candidate: 1, growth: 2, within: 3, stable: 3, pending: 4 };
+  const rows = grouped.size ? [...grouped.entries()].map(([merchantId, visibleEntities]) => {
+    const merchant = merchantById(merchantId);
+    const allEntities = data.entities.filter((entity) => entity.merchantId === merchantId);
+    const trackedCount = allEntities.filter((entity) => entity.status === 'confirmed').length;
+    const candidateAssociations = allEntities.filter((entity) => entity.status === 'candidate').length;
+    const flaggedEntities = visibleEntities.filter((entity) => entity.fit === 'outside' || entity.fit === 'growth' || entity.status === 'candidate');
+    const latestFlagged = flaggedEntities.sort((a, b) => new Date(b.observedAt) - new Date(a.observedAt))[0];
+    const highestFit = visibleEntities.slice().sort((a, b) => (precedence[a.fit] ?? 5) - (precedence[b.fit] ?? 5))[0];
+    const overall = visibleEntities.some((entity) => entity.fit === 'outside')
+      ? pill('Review required', 'status-review')
+      : visibleEntities.some((entity) => entity.status === 'candidate')
+        ? pill('Needs confirmation', 'status-review')
+        : visibleEntities.some((entity) => entity.status === 'confirmed')
+          ? pill('Monitoring', 'status-approved')
+          : pill('Pending', 'status-neutral');
+    const expanded = expandedMonitoringMerchantId === merchantId;
+    const associationCount = `${trackedCount} tracked${candidateAssociations ? ` · ${candidateAssociations} candidate${candidateAssociations === 1 ? '' : 's'}` : ''}`;
+    const master = `<tr class="monitoring-merchant-row row-clickable ${expanded ? 'expanded' : ''}" data-action="toggle-monitoring-merchant" data-id="${escapeHtml(merchantId)}" aria-expanded="${expanded}">
+      <td><div class="monitoring-merchant-summary"><span class="monitoring-chevron">${icon('chevron')}</span>${merchantMark(merchant)}<span class="monitoring-summary-name"><span class="merchant-name">${escapeHtml(merchant.name)}</span><span class="merchant-domain">${escapeHtml(merchant.domain || 'Domain missing')}</span></span></div></td>
+      <td><span class="primary-cell">${escapeHtml(associationCount)}</span></td>
+      <td>${latestFlagged ? `<div class="signal-title">${escapeHtml(latestFlagged.signal)}</div><span class="signal-source">${escapeHtml(latestFlagged.name)} · ${relativeTime(latestFlagged.observedAt)}</span>` : '<span class="secondary-cell">No flagged activity</span>'}</td>
+      <td>${fitPill(highestFit?.fit || 'pending')}</td>
+      <td>${overall}</td>
+    </tr>`;
+    if (!expanded) return master;
+    const details = visibleEntities.map((entity) => `<tr class="monitoring-detail-row row-clickable" data-action="open-entity" data-id="${escapeHtml(entity.id)}">
+      <td><div class="monitoring-detail-identity">${entityBadge(entity)}<span><span class="entity-label">${escapeHtml(entity.name)}</span><span class="merchant-domain">${escapeHtml(entity.type)}</span></span></div></td>
       <td><span class="primary-cell">${escapeHtml(entity.relationship)}</span>${entity.status === 'candidate' ? `<span class="secondary-cell">${pill('Candidate · not watched', 'status-review')}</span>` : ''}</td>
       <td><div class="signal-title">${escapeHtml(entity.signal)}</div><span class="signal-source">${escapeHtml(entity.source)}</span></td>
-      <td>${fitPill(entity.fit)}</td>
-      <td><span class="updated-cell" title="Observed ${escapeHtml(exactTime(entity.observedAt))}">Observed ${relativeTime(entity.observedAt)}</span><span class="secondary-cell">Checked ${relativeTime(entity.lastCheckedAt || entity.observedAt)}</span><span class="secondary-cell">${escapeHtml(entity.cadence)}</span></td>
-      <td>${entity.status === 'candidate' ? `<div class="row-action"><button class="text-action" data-action="confirm-entity" data-id="${entity.id}">Confirm</button><button class="text-action danger" data-action="reject-entity" data-id="${entity.id}">Reject</button></div>` : `<span class="live-indicator"><span class="pulse"></span>${escapeHtml(entity.sourceHealth)}</span>`}</td>
-    </tr>`;
-  }).join('') : `<tr><td colspan="7"><div class="empty-state"><strong>No monitored activity matches</strong>Try a different search or view.</div></td></tr>`;
+      <td>${fitPill(entity.fit)}<span class="updated-cell" title="Observed ${escapeHtml(exactTime(entity.observedAt))}">${relativeTime(entity.observedAt)}</span></td>
+      <td>${entity.status === 'candidate' ? `<div class="row-action"><button class="text-action" data-action="confirm-entity" data-id="${escapeHtml(entity.id)}">Confirm</button><button class="text-action danger" data-action="reject-entity" data-id="${escapeHtml(entity.id)}">Reject</button></div>` : `<span class="live-indicator">${escapeHtml(entity.sourceHealth.replace(/ · sample$/i, ''))}</span>`}</td>
+    </tr>`).join('');
+    return master + details;
+  }).join('') : `<tr><td colspan="5"><div class="empty-state"><strong>No monitored activity matches</strong>Try a different search or view.</div></td></tr>`;
   const action = `<button class="button button-secondary" data-action="refresh-signals">${icon('refresh')}Refresh</button>`;
   return `${pageHeading({ title: 'Monitoring', action })}
     <section class="table-section" aria-label="Monitored entities"><div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.monitoring, 'monitoring')}</div><div class="toolbar-right">${pageSearch()}<select class="select-control" data-sort="monitoring" aria-label="Filter source"><option value="all" ${filters.monitoringSource === 'all' ? 'selected' : ''}>All sources</option><option value="public" ${filters.monitoringSource === 'public' ? 'selected' : ''}>Public signals</option><option value="website" ${filters.monitoringSource === 'website' ? 'selected' : ''}>Website monitor</option></select></div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant</th><th>Entity</th><th>Association</th><th>Latest observed activity</th><th>Guardrail check</th><th>Last observed</th><th>Monitoring state</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      <div class="table-frame"><div class="table-scroll"><table class="monitoring-table"><thead><tr><th>Merchant / entity</th><th>Association</th><th>Latest activity</th><th>Guardrail check · last observed</th><th>State</th></tr></thead><tbody>${rows}</tbody></table></div></div>
     </section>`;
 }
 
@@ -493,17 +562,17 @@ function renderCases() {
     return `<tr class="row-clickable" data-action="open-case" data-id="${caseItem.id}">
       <td>${priorityPill(caseItem.priority)}<span class="case-id">${escapeHtml(caseItem.id)}</span></td>
       <td>${merchant ? merchantCell(merchant) : '<span class="merchant-name">Unknown merchant</span>'}</td>
-      <td><div class="case-main"><div class="case-title">${escapeHtml(caseItem.title)}</div><div class="case-description">${escapeHtml(caseItem.summary)}</div></div></td>
+      <td><div class="case-main"><div class="case-title">${escapeHtml(caseItem.title)}</div></div></td>
       <td><span class="role-pill">${escapeHtml(caseItem.type)}</span><span class="secondary-cell">${escapeHtml(caseItem.source)}</span></td>
       <td>${pill(caseItem.status)}</td>
-      <td>${caseItem.owner === 'Unassigned' ? '<span class="primary-cell">Unassigned</span>' : `<span class="owner-chip"><span class="owner-avatar">${escapeHtml(caseItem.ownerInitials)}</span>${escapeHtml(caseItem.owner)}</span>`}</td>
-      <td>${pill(caseItem.crmStatus, caseItem.crmStatus.includes('Synced') ? 'sync-synced' : 'sync-not-synced')}</td>
+      <td>${caseItem.owner === 'Unassigned' ? '<span class="primary-cell">Unassigned</span>' : `<span class="owner-chip"><span class="owner-avatar avatar-priya" role="img" aria-label="Illustrated portrait of Priya Shah"></span>${escapeHtml(caseItem.owner)}</span>`}</td>
+      <td>${pill(caseItem.crmStatus.includes('Synced') ? 'Synced' : caseItem.crmStatus.includes('Prepared') ? 'Prepared' : 'Pending', caseItem.crmStatus.includes('Synced') ? 'sync-synced' : 'sync-not-synced')}</td>
       <td><span class="updated-cell" title="${escapeHtml(exactTime(caseItem.updatedAt || caseItem.createdAt))}">${relativeTime(caseItem.updatedAt || caseItem.createdAt)}</span></td>
     </tr>`;
   }).join('') : `<tr><td colspan="8"><div class="empty-state"><strong>No cases in this view</strong>Try another case type or search.</div></td></tr>`;
   return `${pageHeading({ title: 'Flags & cases' })}
     <section class="table-section" aria-label="Cases"><div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.cases, 'cases')}</div><div class="toolbar-right">${pageSearch()}<select class="select-control" data-sort="cases" aria-label="Filter priority"><option value="all" ${filters.casePriority === 'all' ? 'selected' : ''}>All priorities</option><option value="High" ${filters.casePriority === 'High' ? 'selected' : ''}>High priority</option><option value="Medium" ${filters.casePriority === 'Medium' ? 'selected' : ''}>Medium priority</option><option value="Low" ${filters.casePriority === 'Low' ? 'selected' : ''}>Low priority</option></select></div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Priority / case</th><th>Merchant</th><th>What changed</th><th>Case type</th><th>Review state</th><th>Owner</th><th>CRM sync</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
+      <div class="table-frame"><div class="table-scroll"><table class="cases-table"><thead><tr><th>Priority / case</th><th>Merchant</th><th>What changed</th><th>Case type</th><th>Review state</th><th>Owner</th><th>CRM sync</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
 }
 
 function renderPage() {
@@ -540,13 +609,33 @@ function openPanel(title, subtitle, body, footer = '', modal = false) {
 }
 
 function addMerchantPanel() {
+  const existingProviderIds = new Set(data.merchants.map((merchant) => merchant.providerId));
+  const existingDomains = new Set(data.merchants.map((merchant) => normalizeDomain(merchant.domain || '')));
+  const crmSetup = data.integrations.crmSetup || {};
+  let merchantSuffix = 1206;
+  while (existingProviderIds.has(`merchant_${merchantSuffix}`) || existingDomains.has(`willowpantry${merchantSuffix}.in`)) merchantSuffix += 1;
+  const merchantName = `Willow Pantry ${merchantSuffix}`;
+  const providerId = `merchant_${merchantSuffix}`;
+  const website = `https://willowpantry${merchantSuffix}.in`;
+  const selectedCrm = crmSetup.product || 'Salesforce';
+  const crmProducts = ['Salesforce', 'HubSpot', 'Zoho CRM', 'Custom API'];
+  const crmOptions = crmProducts.map((product) => `<option ${selectedCrm === product ? 'selected' : ''}>${escapeHtml(product)}</option>`).join('');
   const body = `<form data-form="add-merchant"><div class="form-grid">
-    <div class="field full"><label for="new-merchant-name">Merchant name</label><input id="new-merchant-name" name="name" required /></div>
-    <div class="field"><label for="new-provider-id">Provider merchant ID</label><input id="new-provider-id" name="providerId" required /></div>
-    <div class="field"><label for="new-relationship">Relationship</label><select id="new-relationship" name="relationship"><option>PA · Submerchant</option><option>MoR · Supplier</option></select></div>
-    <div class="field full"><label for="new-domain">Merchant domain</label><input id="new-domain" name="domain" placeholder="example.in" required /></div>
-    <div class="field full"><label for="new-business">Approved business profile</label><textarea id="new-business" name="business" required></textarea></div>
-    <div class="field full"><label for="new-categories">Approved products or categories</label><input id="new-categories" name="categories" placeholder="Packaged foods, Grocery" required /></div>
+    <div class="field full"><label for="new-merchant-name">Merchant name</label><input id="new-merchant-name" name="name" value="${escapeHtml(merchantName)}" required /></div>
+    <div class="field"><label for="new-provider-id">Provider merchant ID</label><input id="new-provider-id" name="providerId" value="${escapeHtml(providerId)}" required /></div>
+    <div class="field full"><label for="new-domain">Merchant website / approved domain</label><input id="new-domain" name="domain" value="${escapeHtml(website)}" placeholder="https://merchant-site.in or merchant-site.in" required /><small>Use the website approved by the provider.</small></div>
+    <div class="field full"><label for="new-business">Approved business profile</label><textarea id="new-business" name="business" required>Shelf-stable snacks, pantry bundles, and regional pickles sold directly to consumers in India.</textarea></div>
+    <div class="field full"><label for="new-categories">Approved products or categories</label><input id="new-categories" name="categories" value="Packaged snacks, Pantry foods" placeholder="Packaged foods, Grocery" required /></div>
+    <details class="crm-inline-section" open>
+      <summary><span>CRM setup</span><small>${crmSetup.product ? `Using ${escapeHtml(crmSetup.product)}` : 'Optional connection and record mapping'}</small></summary>
+      <div class="crm-inline-grid">
+        <div class="field"><label for="new-crm-product">CRM system</label><select id="new-crm-product" name="crmProduct">${crmOptions}</select></div>
+        <div class="field"><label for="new-crm-record-id">CRM record ID</label><input id="new-crm-record-id" name="crmRecordId" value="record_${merchantSuffix}" placeholder="CRM record ID" /></div>
+        <div class="field full"><label for="new-crm-workspace-url">CRM workspace URL</label><input id="new-crm-workspace-url" name="workspaceUrl" type="url" value="${escapeHtml(crmSetup.workspaceUrl || '')}" placeholder="https://your-company.crm.com" /><small>HTTPS address only. Leave blank to configure later.</small></div>
+        <div class="field full"><label for="new-crm-api-url">API endpoint URL <span class="crm-optional">Optional</span></label><input id="new-crm-api-url" name="apiUrl" type="url" value="${escapeHtml(crmSetup.apiUrl || '')}" placeholder="https://api.your-crm.com/v1" /></div>
+      </div>
+      <p class="crm-inline-note">Saved in this browser only. No credentials are collected and no API request is sent.</p>
+    </details>
   </div></form>`;
   const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><button class="button button-primary" data-action="create-merchant">${icon('plus')}Add merchant</button>`;
   openPanel('Add merchant', 'Provider record', body, footer);
@@ -570,12 +659,15 @@ function showToast(message, type = 'success') {
 function editMerchantPanel(merchantId) {
   const merchant = merchantById(merchantId);
   if (!merchant) return;
+  const crmProducts = ['Salesforce', 'HubSpot', 'Zoho CRM', 'Custom API'];
+  const crmOptions = crmProducts.map((product) => `<option ${merchant.crmSystem === product ? 'selected' : ''}>${escapeHtml(product)}</option>`).join('');
   const body = `<form data-form="merchant" data-id="${merchant.id}"><div class="form-grid">
     <div class="field full"><label for="merchant-name">Merchant name</label><input id="merchant-name" name="name" value="${escapeHtml(merchant.name)}" required /></div>
     <div class="field"><label for="provider-id">Provider merchant ID</label><input id="provider-id" name="providerId" value="${escapeHtml(merchant.providerId)}" required /></div>
-    <div class="field"><label for="relationship">Provider relationship</label><select id="relationship" name="relationship"><option ${merchant.relationship.startsWith('PA') ? 'selected' : ''}>PA · Submerchant</option><option ${merchant.relationship.startsWith('MoR') ? 'selected' : ''}>MoR · Supplier</option></select></div>
     <div class="field full"><label for="merchant-domain">Approved merchant domain</label><input id="merchant-domain" name="domain" value="${escapeHtml(merchant.domain)}" placeholder="example.in" required /></div>
     <div class="field full"><label for="business-profile">Approved business profile</label><textarea id="business-profile" name="business">${escapeHtml(merchant.business)}</textarea></div>
+    <div class="field"><label for="merchant-crm-system">CRM system</label><select id="merchant-crm-system" name="crmProduct">${crmOptions}</select></div>
+    <div class="field"><label for="merchant-crm-record">CRM record ID</label><input id="merchant-crm-record" name="crmRecordId" value="${escapeHtml(merchant.crmRecordId || '')}" placeholder="CRM record ID" /></div>
   </div></form>`;
   const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><button class="button button-primary" data-action="save-merchant" data-id="${merchant.id}">${icon('check')}Save changes</button>`;
   openPanel('Edit merchant record', merchant.providerId, body, footer);
@@ -626,8 +718,8 @@ function casePanel(caseId) {
     <div class="case-detail-grid"><div class="detail-box"><div class="detail-label">Guardrail context at case creation</div><div class="detail-value">${escapeHtml(caseItem.guardrail)}</div></div><div class="detail-box"><div class="detail-label">Why it may matter</div><div class="detail-value">${escapeHtml(riskExplanation)}</div></div></div>
     ${caseItem.reassessmentNeeded ? `<div class="detail-box"><div class="detail-label">Current guardrail check</div><div class="detail-value">${escapeHtml(caseItem.currentGuardrail || '')}. ${escapeHtml(caseItem.currentAssessment || '')}</div></div>` : ''}
     <div class="detail-box"><div class="detail-label">Suggested next step</div><div class="detail-value">${escapeHtml(caseItem.recommendation)}</div></div>
-    <hr class="panel-divider"><div class="case-summary-row">${pill(caseItem.crmStatus, caseItem.crmStatus.includes('Synced') ? 'sync-synced' : 'sync-not-synced')}<span class="secondary-cell">CRM delivery is simulated in this prototype</span></div>`;
-  const footer = `<button class="button button-secondary" data-action="close-panel">Close</button><span style="flex:1"></span>${caseItem.status !== 'Reviewed' && caseItem.status !== 'Closed' ? `<button class="button button-secondary" data-action="update-case-status" data-id="${caseItem.id}" data-status="Reviewed">Mark reviewed</button>` : `<button class="button button-secondary" data-action="update-case-status" data-id="${caseItem.id}" data-status="New">Reopen</button>`}<button class="button button-primary" data-action="sync-case" data-id="${caseItem.id}">${icon('refresh')}${caseItem.crmStatus.includes('Synced') ? 'Sync again · demo' : 'Send to CRM · demo'}</button>`;
+    <hr class="panel-divider"><div class="case-summary-row">${pill(caseItem.crmStatus, caseItem.crmStatus.includes('Synced') ? 'sync-synced' : 'sync-not-synced')}<span class="secondary-cell">CRM delivery</span></div>`;
+  const footer = `<button class="button button-secondary" data-action="close-panel">Close</button><span style="flex:1"></span>${caseItem.status !== 'Reviewed' && caseItem.status !== 'Closed' ? `<button class="button button-secondary" data-action="update-case-status" data-id="${caseItem.id}" data-status="Reviewed">Mark reviewed</button>` : `<button class="button button-secondary" data-action="update-case-status" data-id="${caseItem.id}" data-status="New">Reopen</button>`}<button class="button button-primary" data-action="sync-case" data-id="${caseItem.id}">${icon('refresh')}${caseItem.crmStatus.includes('Synced') ? 'Sync again' : 'Send to CRM'}</button>`;
   openPanel(caseItem.title, `${caseItem.id} · ${merchant?.name || 'Merchant'} · ${caseItem.type}`, body, footer);
 }
 
@@ -643,12 +735,16 @@ function merchantInfoPanel(merchantId) {
 function templateInfoPanel() {
   const template = data.providerTemplate || { version: '1.3', market: 'India', checks: [], riskFirst: true };
   const checks = ['Domain and website changes', 'Products and policy drift', 'New markets or business models', 'Confirmed company and founder activity'];
-  const body = `<form data-form="template"><div class="form-grid">
+  const signalOptions = checks.map((check, index) => {
+    const inputId = `template-check-${index}`;
+    return `<label class="template-option-row" for="${inputId}"><input id="${inputId}" class="template-option-input" type="checkbox" name="checks" value="${escapeHtml(check)}" ${template.checks.includes(check) ? 'checked' : ''} /><span class="template-option-label">${escapeHtml(check)}</span></label>`;
+  }).join('');
+  const body = `<form data-form="template" class="template-info-form"><div class="form-grid template-info-grid">
     <div class="field"><label for="template-market">Market</label><select id="template-market" name="market"><option ${template.market === 'India' ? 'selected' : ''}>India</option></select></div>
-    <div class="field full"><label>Signal categories to evaluate</label>${checks.map((check) => `<label style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #edf0ed;font-size:10px;color:#536259;font-weight:500"><input type="checkbox" name="checks" value="${escapeHtml(check)}" ${template.checks.includes(check) ? 'checked' : ''} />${escapeHtml(check)}</label>`).join('')}</div>
-    <div class="field full"><label style="display:flex;align-items:center;gap:9px;font-size:10px;color:#536259;font-weight:500"><input type="checkbox" name="riskFirst" ${template.riskFirst ? 'checked' : ''} />Prioritize out-of-guardrail risk deviations</label></div>
+    <fieldset class="field full template-option-group"><legend class="template-option-legend">Signal categories to evaluate</legend><div class="template-option-grid">${signalOptions}</div></fieldset>
+    <fieldset class="field full template-option-group"><legend class="template-option-legend">Risk prioritization</legend><div class="template-option-grid template-option-grid-single"><label class="template-option-row" for="template-risk-first"><input id="template-risk-first" class="template-option-input" type="checkbox" name="riskFirst" ${template.riskFirst ? 'checked' : ''} /><span class="template-option-label">Prioritize out-of-guardrail risk deviations</span></label></div></fieldset>
   </div></form>`;
-  const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><span style="flex:1"></span><button class="button button-primary" data-action="save-template">${icon('check')}Save template</button>`;
+  const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><button class="button button-primary" data-action="save-template">${icon('check')}Save template</button>`;
   openPanel('Default guardrail template', `Provider-managed baseline · version ${template.version}`, body, footer);
 }
 
@@ -656,7 +752,7 @@ function addMonitoringForMerchant(merchant) {
   const exists = data.entities.some((entity) => entity.merchantId === merchant.id && entity.type === 'Merchant domain');
   if (exists || merchant.status !== 'approved' || !merchant.domain) return;
   data.entities.push({
-    id: `entity-${merchant.id}-domain`, merchantId: merchant.id, name: merchant.domain, type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Website monitor · demo', signal: 'Monitoring setup started', signalType: 'stable', fit: 'pending', observedAt: new Date().toISOString(), lastCheckedAt: new Date().toISOString(), cadence: 'Daily website check · sample', confidence: 100, sourceHealth: 'Healthy', detail: 'The approved domain was added to the sample monitoring set after the provider approved the merchant record mapping.', evidenceUrl: 'https://evidence.example/monitoring/initial-domain', nextStep: 'Review updates as evidence arrives.'
+    id: `entity-${merchant.id}-domain`, merchantId: merchant.id, name: merchant.domain, type: 'Merchant domain', relationship: 'Approved domain', status: 'confirmed', source: 'Website monitor', signal: 'Monitoring setup started', signalType: 'stable', fit: 'pending', observedAt: new Date().toISOString(), lastCheckedAt: new Date().toISOString(), cadence: 'Daily website check · sample', confidence: 100, sourceHealth: 'Healthy', detail: 'The approved domain was added to the sample monitoring set after the provider approved the merchant record mapping.', evidenceUrl: 'https://evidence.example/monitoring/initial-domain', nextStep: 'Review updates as evidence arrives.'
   });
 }
 
@@ -712,7 +808,7 @@ function syncSampleRecords() {
   let added = 0;
   if (!data.merchants.some((merchant) => merchant.id === 'merchant-1136')) {
     data.merchants.unshift({
-      id: 'merchant-1136', providerId: 'pa_demo_1136', name: 'Juniper Home', legalName: 'Juniper Home Retail Pvt Ltd', domain: 'juniperhome.in', relationship: 'PA · Submerchant', source: 'Provider onboarding', crmSystem: 'Razorpay CRM · demo', crmStatus: 'Connected · sample', mappingStatus: 'Needs approval', status: 'pending', initials: 'JH', hue: 'green', business: 'Home organization and storage products', businessModel: 'D2C retail', categories: ['Home organization', 'Storage'], markets: [data.providerTemplate?.market || 'India'], domains: ['juniperhome.in'], template: `${data.providerTemplate?.market || 'India'} PA · v${data.providerTemplate?.version || '1.3'}`, updatedAt: new Date().toISOString(),
+      id: 'merchant-1136', providerId: 'merchant_1136', name: 'Juniper Home', legalName: 'Juniper Home Retail Pvt Ltd', domain: 'juniperhome.in', relationship: 'Merchant', source: 'Provider onboarding', crmSystem: 'Salesforce', crmStatus: 'Sample', mappingStatus: 'Needs approval', status: 'pending', initials: 'JH', hue: 'green', business: 'Home organization and storage products', businessModel: 'D2C retail', categories: ['Home organization', 'Storage'], markets: [data.providerTemplate?.market || 'India'], domains: ['juniperhome.in'], template: `${data.providerTemplate?.market || 'India'} · v${data.providerTemplate?.version || '1.3'}`, updatedAt: new Date().toISOString(),
     });
     added = 1;
   }
@@ -750,6 +846,9 @@ document.addEventListener('click', (event) => {
   if (action === 'filter') {
     filters[target.dataset.filterKey] = target.dataset.filterValue;
     renderPage();
+  } else if (action === 'toggle-monitoring-merchant') {
+    expandedMonitoringMerchantId = expandedMonitoringMerchantId === id ? null : id;
+    renderPage();
   } else if (action === 'add-merchant') {
     addMerchantPanel();
   } else if (action === 'create-merchant') {
@@ -766,16 +865,34 @@ document.addEventListener('click', (event) => {
       showToast('That provider merchant ID is already in use.', 'error');
       return;
     }
+    const crmProduct = String(values.get('crmProduct') || data.integrations.crmSetup?.product || 'Salesforce');
+    const crmRecordId = String(values.get('crmRecordId') || '').trim();
+    const workspaceUrl = String(values.get('workspaceUrl') || '').trim();
+    const apiUrl = String(values.get('apiUrl') || '').trim();
+    if (!isSafeCrmUrl(workspaceUrl, true) || !isSafeCrmUrl(apiUrl, true)) {
+      showToast('Use valid HTTPS URLs without credentials or query tokens.', 'error');
+      return;
+    }
     const name = String(values.get('name') || '').trim();
-    const relationship = String(values.get('relationship') || 'PA · Submerchant');
+    const relationship = 'Merchant';
     const market = data.providerTemplate?.market || 'India';
     const categories = String(values.get('categories') || '').split(',').map((value) => value.trim()).filter(Boolean);
+    const crmConfigured = Boolean(workspaceUrl || data.integrations.crmSetup?.workspaceUrl);
     const merchant = {
       id: `merchant-${Date.now()}`, providerId, name, legalName: name, domain, relationship,
-      source: 'Manual entry', crmSystem: 'Not linked', crmStatus: 'Not connected', mappingStatus: 'Needs approval', status: 'pending',
+      source: 'Manual entry', crmSystem: crmProduct, crmRecordId, crmStatus: crmRecordId ? (crmConfigured ? 'Mapping ready' : 'Connection needed') : 'Record mapping needed', mappingStatus: 'Needs approval', status: 'pending',
       initials: name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase(), hue: 'blue',
       business: String(values.get('business') || '').trim(), businessModel: 'Not specified', categories, markets: [market], domains: [domain],
-      template: `${market} ${relationship.startsWith('PA') ? 'PA' : 'MoR'} · v${data.providerTemplate?.version || '1.3'}`, updatedAt: new Date().toISOString(),
+      template: `${market} · v${data.providerTemplate?.version || '1.3'}`, updatedAt: new Date().toISOString(),
+    };
+    data.integrations.crmSetup = {
+      ...(data.integrations.crmSetup || {}),
+      product: crmProduct,
+      workspaceUrl: workspaceUrl || data.integrations.crmSetup?.workspaceUrl || '',
+      apiUrl: apiUrl || data.integrations.crmSetup?.apiUrl || '',
+      scopes: ['merchant_records', 'risk_cases'],
+      status: crmConfigured ? 'Configured locally' : 'Setup needed',
+      savedAt: new Date().toISOString(),
     };
     data.merchants.unshift(merchant);
     activePage = 'connections';
@@ -809,6 +926,9 @@ document.addEventListener('click', (event) => {
     merchant.providerId = nextProviderId;
     merchant.domain = normalizeDomain(values.get('domain') || '');
     merchant.relationship = String(values.get('relationship') || merchant.relationship);
+    merchant.crmSystem = String(values.get('crmProduct') || merchant.crmSystem || 'Salesforce');
+    merchant.crmRecordId = String(values.get('crmRecordId') || '').trim();
+    merchant.crmStatus = merchant.crmRecordId ? 'Record mapped' : 'Needs mapping';
     merchant.business = String(values.get('business') || '').trim();
     if (!merchant.domains) merchant.domains = [];
     if (oldDomain && merchant.domains.includes(oldDomain)) merchant.domains = merchant.domains.map((domain) => domain === oldDomain ? merchant.domain : domain).filter(Boolean);
@@ -890,13 +1010,13 @@ document.addEventListener('click', (event) => {
   } else if (action === 'sync-case') {
     const caseItem = caseById(id);
     if (!caseItem) return;
-    caseItem.crmStatus = 'Synced · demo';
-    caseItem.externalCaseId = `CRM-DEMO-${caseItem.id.split('-').pop()}`;
+    caseItem.crmStatus = 'Prepared';
+    caseItem.externalCaseId = `CRM-${caseItem.id.split('-').pop()}`;
     caseItem.crmSyncedAt = new Date().toISOString();
     persist();
     casePanel(id);
     renderPage();
-    showToast(`Case ${caseItem.id} sent to the simulated CRM connector.`);
+    showToast(`Case ${caseItem.id} prepared for CRM delivery. No live request was sent.`);
   } else if (action === 'update-case-status') {
     const caseItem = caseById(id);
     if (!caseItem) return;
