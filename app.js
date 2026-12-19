@@ -289,10 +289,10 @@ function priorityPill(priority) {
 
 function pageMeta(page) {
   const meta = {
-    connections: { title: 'Connections & merchants', section: 'Merchant operations', description: 'Review new merchant records from provider onboarding and CRM before monitoring begins.', eyebrow: 'Identity intake' },
-    guardrails: { title: 'Guardrails', section: 'Policy workspace', description: 'Manage the approved business boundaries applied to each merchant.', eyebrow: 'Provider controls' },
-    monitoring: { title: 'Monitoring', section: 'Public intelligence', description: 'Review merchant, founder, and confirmed related-company activity against guardrails.', eyebrow: 'Entity monitoring' },
-    cases: { title: 'Flags & cases', section: 'Review operations', description: 'Prioritize evidence-backed risk deviations, verification checks, and growth prompts.', eyebrow: 'Case queue' },
+    connections: { title: 'Connections & merchants' },
+    guardrails: { title: 'Guardrails' },
+    monitoring: { title: 'Monitoring' },
+    cases: { title: 'Flags & cases' },
   };
   return meta[page];
 }
@@ -311,7 +311,6 @@ function renderShell(content) {
         <button class="workspace-switcher" type="button" aria-label="Current workspace, Northstar Payments">
           <span class="workspace-avatar">N</span><span class="workspace-meta"><span class="workspace-label">Workspace · India</span><span class="workspace-title">Northstar Payments</span></span>${icon('chevron', 'class="workspace-chevron"')}
         </button>
-        <div class="nav-label">Workspace</div>
         <nav class="main-nav">
           ${navItem('connections', 'Connections & merchants', 'merchants', pendingMerchantCount() || '')}
           ${navItem('guardrails', 'Guardrails', 'shield')}
@@ -319,34 +318,17 @@ function renderShell(content) {
           ${navItem('cases', 'Flags & cases', 'cases', openCaseCount() || '')}
         </nav>
         <div class="sidebar-spacer"></div>
-        <div class="demo-note"><div class="demo-note-title"><span class="dot"></span>Demo environment</div><p>Backend records, signal feeds, and CRM delivery use sample data. No provider is connected.</p><button class="demo-reset" data-action="reset-demo">Reset sample data</button></div>
-        <div class="sidebar-bottom"><span class="avatar-small">PS</span><span>Priya Shah · Risk ops</span></div>
+        <div class="sidebar-bottom"><span class="avatar-small profile-avatar">PS</span><span class="sidebar-profile"><strong>Priya Shah</strong><small>Risk operations</small></span></div>
       </aside>
       <div class="main-area">
-        <header class="topbar">
-          <div class="topbar-left"><strong>Northstar Payments</strong><span class="topbar-dot">/</span><span>${escapeHtml(meta.section)}</span></div>
-          <div class="topbar-actions">
-            <label class="global-search">${icon('search')}<input id="global-search" type="search" placeholder="Search this view" aria-label="Search this view" value="${escapeHtml(searchQuery)}" /></label>
-            <button class="icon-button" type="button" aria-label="Notifications" data-action="notifications">${icon('bell')}<span class="notification-dot"></span></button>
-            <div class="topbar-profile"><span class="avatar-small">PS</span><span class="profile-info"><span class="profile-name">Priya Shah</span><span class="profile-role">Risk operations</span></span></div>
-          </div>
-        </header>
         <main id="page-view" class="page-content">${content}</main>
       </div>
     </div>
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>`;
 }
 
-function pageHeading({ title, subtitle, eyebrow, action = '' }) {
-  return `<div class="page-heading"><div><div class="eyebrow">${icon('pulse')}${escapeHtml(eyebrow)}</div><h1>${escapeHtml(title)}</h1><p class="page-subtitle">${escapeHtml(subtitle)}</p></div><div class="heading-actions">${action}</div></div>`;
-}
-
-function demoBanner(message = 'Demo data is active. Backend and CRM connections are simulated for this prototype.') {
-  return `<div class="demo-banner">${icon('info')}<span><strong>Sample workspace.</strong> ${escapeHtml(message)}</span></div>`;
-}
-
-function metric(label, value, caption, iconName) {
-  return `<div class="metric-card"><div class="metric-top"><span>${escapeHtml(label)}</span><span class="metric-icon">${icon(iconName)}</span></div><div class="metric-value">${escapeHtml(value)}</div><span class="metric-foot">${escapeHtml(caption)}</span></div>`;
+function pageHeading({ title, action = '' }) {
+  return `<div class="page-heading"><h1>${escapeHtml(title)}</h1><div class="heading-actions">${action}</div></div>`;
 }
 
 function merchantCell(merchant) {
@@ -361,19 +343,18 @@ function segmented(options, selected, key) {
   return `<div class="segmented" role="tablist">${options.map((option) => `<button class="segment-button ${selected === option.value ? 'active' : ''}" role="tab" aria-selected="${selected === option.value}" data-action="filter" data-filter-key="${key}" data-filter-value="${option.value}">${option.label}</button>`).join('')}</div>`;
 }
 
-function summaryMetrics(values) {
-  return `<div class="metric-row">${values.map((value) => metric(...value)).join('')}</div>`;
-}
-
 function connectionStrip() {
   const statuses = [
-    ['Provider backend', data.integrations.merchantBackend],
+    ['Provider', data.integrations.merchantBackend],
     ['CRM', data.integrations.crm],
     ['Public signals', data.integrations.crustdata],
     ['Website monitor', data.integrations.website],
-    ['Payment data', data.integrations.payments],
+    ['Payments', data.integrations.payments],
   ];
-  return `<div class="connection-strip"><span class="connection-strip-label">Sources</span>${statuses.map(([name, status]) => `<span class="connection-chip"><span class="connection-dot ${status.includes('Not connected') ? 'off' : ''}"></span><span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(status)}</small></span></span>`).join('')}</div>`;
+  return `<div class="connection-strip" aria-label="Data connections">${statuses.map(([name, status]) => {
+    const label = status.includes('Not connected') ? 'Off' : status.includes('Connected') || status.includes('Sample') ? 'Demo' : status;
+    return `<span class="connection-chip"><span class="connection-dot ${status.includes('Not connected') ? 'off' : ''}"></span><span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(label)}</small></span></span>`;
+  }).join('')}</div>`;
 }
 
 function renderConnections() {
@@ -384,7 +365,7 @@ function renderConnections() {
     const query = searchQuery.trim().toLowerCase();
     return !query || [merchant.name, merchant.domain, merchant.providerId, merchant.relationship, merchant.crmSystem, merchant.source].some((value) => value.toLowerCase().includes(query));
   });
-  const action = `<button class="button button-secondary" data-action="export-merchants">${icon('download')}Export</button><button class="button button-primary" data-action="sync-records">${icon('refresh')}Sync records</button>`;
+  const action = `<button class="button button-secondary" data-action="add-merchant">${icon('plus')}Add merchant</button><button class="button button-primary" data-action="sync-records">${icon('refresh')}Sync records</button>`;
   const tabs = [
     { value: 'all', label: `All merchants ${data.merchants.length}` },
     { value: 'approval', label: `Needs approval ${pendingMerchantCount()}` },
@@ -401,20 +382,12 @@ function renderConnections() {
       <td><div class="row-action"><button class="text-action" data-action="edit-merchant" data-id="${merchant.id}">Edit</button>${merchant.status === 'pending' ? `<button class="text-action" ${!merchant.providerId || !merchant.domain ? 'disabled aria-disabled="true" title="Add the provider merchant ID and domain first"' : ''} data-action="approve-merchant" data-id="${merchant.id}">Approve</button>` : `<button class="text-action" data-action="view-merchant" data-id="${merchant.id}">View</button>`}</div></td>
     </tr>`).join('') : `<tr><td colspan="6"><div class="empty-state"><strong>No matching merchant records</strong>Try a different search or filter.</div></td></tr>`;
 
-  return `${pageHeading({ title: 'Connections & merchants', eyebrow: 'Identity intake', subtitle: 'Review new records from provider onboarding and CRM before monitoring begins.', action })}
-    ${demoBanner('Merchant records arrive from provider backends. Edit imported fields and approve identity mapping to start monitoring setup.')}
+  return `${pageHeading({ title: 'Connections & merchants', action })}
     ${connectionStrip()}
-    ${summaryMetrics([
-      ['Awaiting approval', String(pendingMerchantCount()), 'New provider records', 'merchants'],
-      ['Monitoring', String(activeMerchantCount()), 'Approved merchant records', 'pulse'],
-      ['CRM connection', data.integrations.crm, 'Sample connection state', 'cases'],
-      ['Last backend sync', relativeTime(data.integrations.lastSync), exactTime(data.integrations.lastSync), 'clock'],
-    ])}
     <section class="table-section" aria-label="Merchant records">
       <div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.connections, 'connections')}</div><div class="toolbar-right">${pageSearch()}<select class="select-control" data-sort="connections" aria-label="Sort merchant records"><option value="recent">Recently updated</option><option value="name">Merchant name</option></select></div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant / domain</th><th>Provider record</th><th>Relationship</th><th>CRM connection</th><th>Identity mapping</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${table}</tbody></table></div><div class="table-foot"><span>Showing ${items.length} of ${data.merchants.length} merchant records</span><span>Minimum mapping inputs · provider ID + domain</span></div></div>
-    </section>
-    <div class="inline-note">${icon('info')}<span><strong>Approval scope.</strong> Approve validates the provider record mapping and starts monitoring setup. It does not perform KYC, verify ownership, or make a risk decision. Founder and related-company candidates still require separate confirmation.</span></div>`;
+      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant / domain</th><th>Provider record</th><th>Relationship</th><th>CRM connection</th><th>Identity mapping</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${table}</tbody></table></div></div>
+    </section>`;
 }
 
 function renderGuardrails() {
@@ -431,7 +404,7 @@ function renderGuardrails() {
     { value: 'pa', label: 'PA' },
     { value: 'mor', label: 'MoR' },
   ];
-  const action = `<button class="button button-secondary" data-action="template-info">${icon('layers')}Default template</button>`;
+  const action = `<button class="button button-secondary" data-action="template-info">${icon('layers')}Edit template</button>`;
   const rows = items.length ? items.map((merchant) => {
     const categories = merchant.categories || [];
     const markets = merchant.markets || [];
@@ -445,13 +418,10 @@ function renderGuardrails() {
       <td><button class="text-action" data-action="edit-guardrail" data-id="${merchant.id}">Edit guardrails</button></td>
     </tr>`;
   }).join('') : `<tr><td colspan="7"><div class="empty-state"><strong>No merchants match</strong>Try another filter.</div></td></tr>`;
-  return `${pageHeading({ title: 'Guardrails', eyebrow: 'Provider controls', subtitle: 'Edit the approved business boundaries applied to each merchant.', action })}
-    ${demoBanner('Provider-managed rules are copied from the active market template. Merchant overrides apply only to that merchant.')}
-    <div class="guardrail-template"><div class="template-left"><span class="template-icon">${icon('shield')}</span><span><span class="template-title">${escapeHtml(data.providerTemplate?.market || 'India')} provider template · PA + MoR</span><span class="template-subtitle">Version ${escapeHtml(data.providerTemplate?.version || '1.3')} · copied at merchant setup · provider-managed</span></span></div><div class="template-meta"><span class="source-pill">Market · ${escapeHtml(data.providerTemplate?.market || 'India')}</span><span class="source-pill">${data.merchants.length} merchant records</span></div></div>
-    <section class="table-section" aria-label="Merchant guardrails"><div class="section-toolbar"><div class="toolbar-left"><span class="table-title">Merchant guardrails<span class="table-count">${items.length} records</span></span></div><div class="toolbar-right">${segmented(tabs, filters.guardrails, 'guardrails')}${pageSearch()}</div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant</th><th>Relationship / template</th><th>Approved business</th><th>Products & categories</th><th>Markets</th><th>Applied rules</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><div class="table-foot"><span>Guardrails are evaluated against observed public evidence</span><span>Provider admins only</span></div></div>
-    </section>
-    <div class="inline-note">${icon('info')}<span><strong>How rules apply.</strong> Inherited template values remain visible. A merchant override changes only that merchant’s effective guardrails. Editing rules does not change the provider-approved merchant record.</span></div>`;
+  return `${pageHeading({ title: 'Guardrails', action })}
+    <section class="table-section" aria-label="Merchant guardrails"><div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.guardrails, 'guardrails')}</div><div class="toolbar-right">${pageSearch()}</div></div>
+      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant</th><th>Relationship / template</th><th>Approved business</th><th>Products & categories</th><th>Markets</th><th>Applied rules</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    </section>`;
 }
 
 function entityBadge(entity) {
@@ -491,20 +461,11 @@ function renderMonitoring() {
       <td>${entity.status === 'candidate' ? `<div class="row-action"><button class="text-action" data-action="confirm-entity" data-id="${entity.id}">Confirm</button><button class="text-action danger" data-action="reject-entity" data-id="${entity.id}">Reject</button></div>` : `<span class="live-indicator"><span class="pulse"></span>${escapeHtml(entity.sourceHealth)}</span>`}</td>
     </tr>`;
   }).join('') : `<tr><td colspan="7"><div class="empty-state"><strong>No monitored activity matches</strong>Try a different search or view.</div></td></tr>`;
-  const action = `<span class="live-indicator"><span class="pulse"></span>Sources updating</span><button class="button button-secondary" data-action="refresh-signals">${icon('refresh')}Refresh</button>`;
-  const watched = data.entities.filter((entity) => entity.status === 'confirmed' && merchantById(entity.merchantId)?.status === 'approved').length;
-  return `${pageHeading({ title: 'Monitoring', eyebrow: 'Public intelligence', subtitle: 'Track merchants, confirmed founders, and related companies against the active guardrails.', action })}
-    ${demoBanner('Signal updates are simulated. Watcher-style sources can update near real time. Scheduled sources show their last observed time and check cadence.')}
-    ${summaryMetrics([
-      ['Entities in monitoring', String(watched), `${activeMerchantCount()} approved merchants`, 'pulse'],
-      ['Candidates to confirm', String(candidateCount()), 'Not watched until confirmed', 'users'],
-      ['Potential deviations', String(data.entities.filter((entity) => entity.fit === 'outside').length), 'Provider review required', 'shield'],
-      ['Last signal check', '4 min ago', 'Across available sample feeds', 'clock'],
-    ])}
+  const action = `<button class="button button-secondary" data-action="refresh-signals">${icon('refresh')}Refresh</button>`;
+  return `${pageHeading({ title: 'Monitoring', action })}
     <section class="table-section" aria-label="Monitored entities"><div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.monitoring, 'monitoring')}</div><div class="toolbar-right">${pageSearch()}<select class="select-control" data-sort="monitoring" aria-label="Filter source"><option value="all" ${filters.monitoringSource === 'all' ? 'selected' : ''}>All sources</option><option value="public" ${filters.monitoringSource === 'public' ? 'selected' : ''}>Public signals</option><option value="website" ${filters.monitoringSource === 'website' ? 'selected' : ''}>Website monitor</option></select></div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant</th><th>Entity</th><th>Association</th><th>Latest observed activity</th><th>Guardrail check</th><th>Last observed</th><th>Monitoring state</th></tr></thead><tbody>${rows}</tbody></table></div><div class="table-foot"><span>${items.length} entities shown · evidence source and cadence are visible per row</span><span>Public profiles do not verify ownership</span></div></div>
-    </section>
-    <div class="inline-note">${icon('info')}<span><strong>Association control.</strong> Confirming a candidate enables monitoring of that entity. Rejecting it keeps the candidate outside the watchlist. Public evidence can prompt an ownership check but cannot complete one.</span></div>`;
+      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Merchant</th><th>Entity</th><th>Association</th><th>Latest observed activity</th><th>Guardrail check</th><th>Last observed</th><th>Monitoring state</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    </section>`;
 }
 
 function renderCases() {
@@ -540,18 +501,9 @@ function renderCases() {
       <td><span class="updated-cell" title="${escapeHtml(exactTime(caseItem.updatedAt || caseItem.createdAt))}">${relativeTime(caseItem.updatedAt || caseItem.createdAt)}</span></td>
     </tr>`;
   }).join('') : `<tr><td colspan="8"><div class="empty-state"><strong>No cases in this view</strong>Try another case type or search.</div></td></tr>`;
-  const action = `<button class="button button-secondary" data-action="export-cases">${icon('download')}Export queue</button>`;
-  return `${pageHeading({ title: 'Flags & cases', eyebrow: 'Case queue', subtitle: 'Review potential risk deviations first, with growth and verification cases kept distinct.', action })}
-    ${demoBanner('Case records and CRM delivery are simulated. Reviewers retain responsibility for all risk decisions and merchant actions.')}
-    ${summaryMetrics([
-      ['Open risk cases', String(data.cases.filter((caseItem) => caseItem.type === 'Risk deviation' && !['Reviewed', 'Closed'].includes(caseItem.status)).length), 'Prioritized for risk review', 'shield'],
-      ['Growth prompts', String(data.cases.filter((caseItem) => caseItem.type === 'Growth signal').length), 'Relationship manager follow-up', 'pulse'],
-      ['Need verification', String(data.cases.filter((caseItem) => caseItem.type === 'Verification').length), 'Provider association checks', 'users'],
-      ['CRM delivery', 'Simulated', 'No live CRM is connected', 'cases'],
-    ])}
+  return `${pageHeading({ title: 'Flags & cases' })}
     <section class="table-section" aria-label="Cases"><div class="section-toolbar"><div class="toolbar-left">${segmented(tabs, filters.cases, 'cases')}</div><div class="toolbar-right">${pageSearch()}<select class="select-control" data-sort="cases" aria-label="Filter priority"><option value="all" ${filters.casePriority === 'all' ? 'selected' : ''}>All priorities</option><option value="High" ${filters.casePriority === 'High' ? 'selected' : ''}>High priority</option><option value="Medium" ${filters.casePriority === 'Medium' ? 'selected' : ''}>Medium priority</option><option value="Low" ${filters.casePriority === 'Low' ? 'selected' : ''}>Low priority</option></select></div></div>
-      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Priority / case</th><th>Merchant</th><th>What changed</th><th>Case type</th><th>Review state</th><th>Owner</th><th>CRM sync</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table></div><div class="table-foot"><span>${items.length} cases shown · risk sorted ahead of growth and verification</span><span>Evidence-backed · provider decision required</span></div></div></section>
-    <div class="inline-note">${icon('info')}<span><strong>Case actions.</strong> The platform provides evidence and a suggested next step. Provider staff make the risk decision and take any merchant action.</span></div>`;
+      <div class="table-frame"><div class="table-scroll"><table><thead><tr><th>Priority / case</th><th>Merchant</th><th>What changed</th><th>Case type</th><th>Review state</th><th>Owner</th><th>CRM sync</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
 }
 
 function renderPage() {
@@ -562,7 +514,6 @@ function renderPage() {
     cases: renderCases,
   }[activePage]();
   document.getElementById('page-view').innerHTML = content;
-  updateGlobalSearch();
 }
 
 function renderApp() {
@@ -573,11 +524,6 @@ function renderApp() {
     cases: renderCases,
   }[activePage]();
   renderShell(content);
-}
-
-function updateGlobalSearch() {
-  const input = document.getElementById('global-search');
-  if (input && input.value !== searchQuery) input.value = searchQuery;
 }
 
 function panelMarkup(title, subtitle, body, footer = '', modal = false) {
@@ -591,6 +537,19 @@ function openPanel(title, subtitle, body, footer = '', modal = false) {
   document.getElementById('overlay-root').innerHTML = panelMarkup(title, subtitle, body, footer, modal);
   const firstFocusable = document.querySelector('#overlay-root input, #overlay-root select, #overlay-root textarea, #overlay-root button');
   firstFocusable?.focus({ preventScroll: true });
+}
+
+function addMerchantPanel() {
+  const body = `<form data-form="add-merchant"><div class="form-grid">
+    <div class="field full"><label for="new-merchant-name">Merchant name</label><input id="new-merchant-name" name="name" required /></div>
+    <div class="field"><label for="new-provider-id">Provider merchant ID</label><input id="new-provider-id" name="providerId" required /></div>
+    <div class="field"><label for="new-relationship">Relationship</label><select id="new-relationship" name="relationship"><option>PA · Submerchant</option><option>MoR · Supplier</option></select></div>
+    <div class="field full"><label for="new-domain">Merchant domain</label><input id="new-domain" name="domain" placeholder="example.in" required /></div>
+    <div class="field full"><label for="new-business">Approved business profile</label><textarea id="new-business" name="business" required></textarea></div>
+    <div class="field full"><label for="new-categories">Approved products or categories</label><input id="new-categories" name="categories" placeholder="Packaged foods, Grocery" required /></div>
+  </div></form>`;
+  const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><button class="button button-primary" data-action="create-merchant">${icon('plus')}Add merchant</button>`;
+  openPanel('Add merchant', 'Provider record', body, footer);
 }
 
 function closePanel() {
@@ -613,15 +572,13 @@ function editMerchantPanel(merchantId) {
   if (!merchant) return;
   const body = `<form data-form="merchant" data-id="${merchant.id}"><div class="form-grid">
     <div class="field full"><label for="merchant-name">Merchant name</label><input id="merchant-name" name="name" value="${escapeHtml(merchant.name)}" required /></div>
-    <div class="field"><label for="provider-id">Provider merchant ID</label><input id="provider-id" name="providerId" value="${escapeHtml(merchant.providerId)}" required /><small>Use the stable ID received from the provider backend.</small></div>
+    <div class="field"><label for="provider-id">Provider merchant ID</label><input id="provider-id" name="providerId" value="${escapeHtml(merchant.providerId)}" required /></div>
     <div class="field"><label for="relationship">Provider relationship</label><select id="relationship" name="relationship"><option ${merchant.relationship.startsWith('PA') ? 'selected' : ''}>PA · Submerchant</option><option ${merchant.relationship.startsWith('MoR') ? 'selected' : ''}>MoR · Supplier</option></select></div>
-    <div class="field full"><label for="merchant-domain">Approved merchant domain</label><input id="merchant-domain" name="domain" value="${escapeHtml(merchant.domain)}" placeholder="example.in" required /><small>Enter the hostname only. The domain is required to approve identity mapping.</small></div>
+    <div class="field full"><label for="merchant-domain">Approved merchant domain</label><input id="merchant-domain" name="domain" value="${escapeHtml(merchant.domain)}" placeholder="example.in" required /></div>
     <div class="field full"><label for="business-profile">Approved business profile</label><textarea id="business-profile" name="business">${escapeHtml(merchant.business)}</textarea></div>
-    <div class="field full"><label>Record source</label><input class="readonly-field" value="${escapeHtml(merchant.source)} · ${escapeHtml(merchant.crmSystem)}" readonly /></div>
-    <div class="field full"><div class="helper-box"><strong>Approval is scoped to this record.</strong> It starts monitoring setup for the approved domain. Candidate company and founder relationships still need separate provider confirmation.</div></div>
   </div></form>`;
   const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><button class="button button-primary" data-action="save-merchant" data-id="${merchant.id}">${icon('check')}Save changes</button>`;
-  openPanel('Edit merchant record', `${merchant.providerId} · imported from ${merchant.source}`, body, footer);
+  openPanel('Edit merchant record', merchant.providerId, body, footer);
 }
 
 function editGuardrailPanel(merchantId) {
@@ -630,11 +587,10 @@ function editGuardrailPanel(merchantId) {
   const body = `<form data-form="guardrail" data-id="${merchant.id}"><div class="form-grid">
     <div class="field full"><label>Merchant</label><input class="readonly-field" value="${escapeHtml(merchant.name)} · ${escapeHtml(merchant.domain || 'domain missing')}" readonly /></div>
     <div class="field"><label for="business-model">Approved business model</label><input id="business-model" name="businessModel" value="${escapeHtml(merchant.businessModel)}" /></div>
-    <div class="field"><label for="market-list">Allowed markets</label><input id="market-list" name="markets" value="${escapeHtml((merchant.markets || []).join(', '))}" /><small>Separate markets with commas.</small></div>
+    <div class="field"><label for="market-list">Allowed markets</label><input id="market-list" name="markets" value="${escapeHtml((merchant.markets || []).join(', '))}" /></div>
     <div class="field full"><label for="business-description">Approved business profile</label><textarea id="business-description" name="business">${escapeHtml(merchant.business)}</textarea></div>
-    <div class="field full"><label for="categories">Approved products and categories</label><textarea id="categories" name="categories">${escapeHtml((merchant.categories || []).join(', '))}</textarea><small>Separate categories with commas. Public signals outside these boundaries are sent for provider review.</small></div>
-    <div class="field full"><label for="domains">Approved domains</label><input id="domains" name="domains" value="${escapeHtml((merchant.domains || []).join(', '))}" placeholder="example.in" /><small>Include only domains in the approved provider record.</small></div>
-    <div class="field full"><div class="helper-box"><strong>Applied template.</strong> ${escapeHtml(merchant.template)}. Saving creates a merchant-level override. It does not change the provider-approved profile.</div></div>
+    <div class="field full"><label for="categories">Approved products and categories</label><textarea id="categories" name="categories">${escapeHtml((merchant.categories || []).join(', '))}</textarea></div>
+    <div class="field full"><label for="domains">Approved domains</label><input id="domains" name="domains" value="${escapeHtml((merchant.domains || []).join(', '))}" placeholder="example.in" /></div>
   </div></form>`;
   const footer = `<button class="button button-secondary" data-action="reset-guardrail" data-id="${merchant.id}">Clear override</button><span style="flex:1"></span><button class="button button-secondary" data-action="close-panel">Cancel</button><button class="button button-primary" data-action="save-guardrail" data-id="${merchant.id}">${icon('check')}Save guardrails</button>`;
   openPanel('Edit merchant guardrails', `${merchant.name} · provider-only settings`, body, footer);
@@ -688,20 +644,12 @@ function templateInfoPanel() {
   const template = data.providerTemplate || { version: '1.3', market: 'India', checks: [], riskFirst: true };
   const checks = ['Domain and website changes', 'Products and policy drift', 'New markets or business models', 'Confirmed company and founder activity'];
   const body = `<form data-form="template"><div class="form-grid">
-    <div class="field"><label for="template-market">Market pack</label><select id="template-market" name="market"><option ${template.market === 'India' ? 'selected' : ''}>India</option><option disabled>United States · planned</option><option disabled>European Union · planned</option></select><small>India rules are configured in this prototype. Additional market packs are future scope.</small></div>
-    <div class="field"><label>Template version</label><input class="readonly-field" value="${escapeHtml(template.version)}" readonly /></div>
+    <div class="field"><label for="template-market">Market</label><select id="template-market" name="market"><option ${template.market === 'India' ? 'selected' : ''}>India</option></select></div>
     <div class="field full"><label>Signal categories to evaluate</label>${checks.map((check) => `<label style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #edf0ed;font-size:10px;color:#536259;font-weight:500"><input type="checkbox" name="checks" value="${escapeHtml(check)}" ${template.checks.includes(check) ? 'checked' : ''} />${escapeHtml(check)}</label>`).join('')}</div>
     <div class="field full"><label style="display:flex;align-items:center;gap:9px;font-size:10px;color:#536259;font-weight:500"><input type="checkbox" name="riskFirst" ${template.riskFirst ? 'checked' : ''} />Prioritize out-of-guardrail risk deviations</label></div>
-    <div class="field full"><div class="helper-box"><strong>Provider-managed template.</strong> Changes apply to new merchant setups. Per-merchant guardrail edits remain separate. PA/submerchant and MoR/supplier roles are both supported.</div></div>
-    <div class="field full"><div class="helper-box"><strong>Decision boundary.</strong> The template flags evidence for provider review. It does not verify ownership, perform KYC, or make a risk decision.</div></div>
   </div></form>`;
   const footer = `<button class="button button-secondary" data-action="close-panel">Cancel</button><span style="flex:1"></span><button class="button button-primary" data-action="save-template">${icon('check')}Save template</button>`;
   openPanel('Default guardrail template', `Provider-managed baseline · version ${template.version}`, body, footer);
-}
-
-function notifyPanel() {
-  const body = `<div class="detail-box"><div class="detail-label">New activity</div><div class="detail-value">${openCaseCount()} open cases require provider review. ${candidateCount()} public company or founder candidate(s) are not monitored yet.</div><div class="secondary-cell">Sample workspace · no live provider events</div></div>`;
-  openPanel('Notifications', 'Recent workspace activity', body, `<button class="button button-secondary" data-action="close-panel">Close</button>`);
 }
 
 function addMonitoringForMerchant(merchant) {
@@ -773,35 +721,6 @@ function syncSampleRecords() {
   showToast(added ? 'Backend sync complete. 1 sample onboarding record added.' : 'Backend sync complete. No new sample records found.');
 }
 
-function exportCsv(kind) {
-  let rows;
-  let filename;
-  if (kind === 'merchants') {
-    filename = 'merchant-records-demo.csv';
-    rows = [['provider_merchant_id', 'merchant_name', 'domain', 'relationship', 'mapping_status', 'crm_status'], ...data.merchants.map((merchant) => [merchant.providerId, merchant.name, merchant.domain, merchant.relationship, merchant.mappingStatus, merchant.crmStatus])];
-  } else {
-    filename = 'merchant-cases-demo.csv';
-    rows = [['case_id', 'merchant', 'type', 'priority', 'status', 'crm_status'], ...data.cases.map((caseItem) => [caseItem.id, merchantName(caseItem.merchantId), caseItem.type, caseItem.priority, caseItem.status, caseItem.crmStatus])];
-  }
-  const csv = rows.map((row) => row.map((value) => `"${String(value ?? '').replaceAll('"', '""')}"`).join(',')).join('\n');
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(link.href);
-  showToast('Sample data exported as CSV.');
-}
-
-function resetDemo() {
-  data = baseData();
-  filters = { connections: 'all', guardrails: 'all', monitoring: 'all', monitoringSource: 'all', cases: 'all', casePriority: 'all' };
-  searchQuery = '';
-  persist();
-  closePanel();
-  renderApp();
-  showToast('Demo data reset to its starting state.');
-}
-
 function renderAllAndKeepSearch(input) {
   const selectionStart = input.selectionStart;
   const selectionEnd = input.selectionEnd;
@@ -831,6 +750,41 @@ document.addEventListener('click', (event) => {
   if (action === 'filter') {
     filters[target.dataset.filterKey] = target.dataset.filterValue;
     renderPage();
+  } else if (action === 'add-merchant') {
+    addMerchantPanel();
+  } else if (action === 'create-merchant') {
+    const form = document.querySelector('form[data-form="add-merchant"]');
+    if (!form || !form.reportValidity()) return;
+    const values = new FormData(form);
+    const providerId = String(values.get('providerId') || '').trim();
+    const domain = normalizeDomain(values.get('domain') || '');
+    if (!isValidDomain(domain)) {
+      showToast('Enter a valid merchant domain.', 'error');
+      return;
+    }
+    if (data.merchants.some((merchant) => merchant.providerId === providerId)) {
+      showToast('That provider merchant ID is already in use.', 'error');
+      return;
+    }
+    const name = String(values.get('name') || '').trim();
+    const relationship = String(values.get('relationship') || 'PA · Submerchant');
+    const market = data.providerTemplate?.market || 'India';
+    const categories = String(values.get('categories') || '').split(',').map((value) => value.trim()).filter(Boolean);
+    const merchant = {
+      id: `merchant-${Date.now()}`, providerId, name, legalName: name, domain, relationship,
+      source: 'Manual entry', crmSystem: 'Not linked', crmStatus: 'Not connected', mappingStatus: 'Needs approval', status: 'pending',
+      initials: name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase(), hue: 'blue',
+      business: String(values.get('business') || '').trim(), businessModel: 'Not specified', categories, markets: [market], domains: [domain],
+      template: `${market} ${relationship.startsWith('PA') ? 'PA' : 'MoR'} · v${data.providerTemplate?.version || '1.3'}`, updatedAt: new Date().toISOString(),
+    };
+    data.merchants.unshift(merchant);
+    activePage = 'connections';
+    filters.connections = 'approval';
+    searchQuery = '';
+    persist();
+    closePanel();
+    renderApp();
+    showToast('Merchant added. Approve the record to start monitoring.');
   } else if (action === 'sync-records') {
     syncSampleRecords();
   } else if (action === 'edit-merchant') {
@@ -960,33 +914,15 @@ document.addEventListener('click', (event) => {
     persist();
     renderApp();
     showToast('Sample monitoring feed refreshed.');
-  } else if (action === 'export-merchants') {
-    exportCsv('merchants');
-  } else if (action === 'export-cases') {
-    exportCsv('cases');
   } else if (action === 'close-panel') {
     closePanel();
-  } else if (action === 'notifications') {
-    notifyPanel();
   } else if (action === 'notify-template') {
     showToast('Template editing is represented by merchant-level overrides in this prototype.');
-  } else if (action === 'reset-demo') {
-    resetDemo();
   }
 });
 
 document.addEventListener('input', (event) => {
   if (event.target.matches('[data-page-search]')) renderAllAndKeepSearch(event.target);
-  if (event.target.matches('#global-search')) {
-    searchQuery = event.target.value;
-    const pageInput = document.querySelector('[data-page-search]');
-    if (pageInput) pageInput.value = searchQuery;
-    renderPage();
-    updateGlobalSearch();
-    const global = document.getElementById('global-search');
-    global?.focus();
-    global?.setSelectionRange(searchQuery.length, searchQuery.length);
-  }
 });
 
 document.addEventListener('change', (event) => {
